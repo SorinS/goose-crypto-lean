@@ -1,6 +1,7 @@
 # goose-crypto-lean: goose-crypto's sources through hiss to Lean 4.
 #
-#   make            gen, test and coverage
+#   make            this help
+#   make all        gen, test and coverage
 #   make gen        hiss on every goose-crypto/*.goose (FOLLOW=1: following imports)
 #   make build      lake build: every module and the tests
 #   make test       the tests alone (Tests/)
@@ -16,7 +17,13 @@ HISS   ?= ../hiss.git/bin/hiss
 LAKE   ?= lake
 PYTHON ?= python3
 
-.PHONY: all gen build test coverage check clean
+.PHONY: help all gen build test coverage check clean
+
+# The lines above that start "#   make", and the translator in use.
+help:
+	@sed -n 's/^#   //p' Makefile
+	@echo
+	@echo "HISS=$(HISS) (another: make gen HISS=path/to/hiss)"
 
 all: gen test coverage
 

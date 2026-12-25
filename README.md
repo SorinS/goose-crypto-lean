@@ -16,7 +16,8 @@ and the translations checked against test vectors.
   rest (`scripts/coverage.py`).
 
 ```
-make            # gen, test and coverage
+make            # this help
+make all        # gen, test and coverage
 make gen        # hiss on every goose-crypto/*.goose (FOLLOW=1: following imports)
 make build      # lake build: every module and the tests
 make test       # the tests alone
