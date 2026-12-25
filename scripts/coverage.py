@@ -86,11 +86,13 @@ def main():
         for n in names:
             defined_in[n].add(f)
 
-    # Which modules compiled, from the lake log.
-    built, failed = set(), {}
+    # Which modules failed, from the log of a finished `lake build`. Lake
+    # prints no line for a module its cache already holds, but builds a
+    # failed one again each time: a module compiles unless it failed.
+    failed, finished = {}, False
     if lake_log:
         log = open(lake_log, encoding="utf-8", errors="replace").read()
-        built = set(re.findall(r"^[✔⚠] \[\d+/\d+\] Built (GooseCrypto\.[\w.]+)", log, re.M))
+        finished = "Build completed" in log or "logged failures" in log
         for m in re.findall(r"^✖ \[\d+/\d+\] Building (GooseCrypto\.[\w.]+)", log, re.M):
             path = m.replace(".", "/") + ".lean"
             err = re.search(r"^error: " + re.escape(path) + r":\d+:\d+: (.*)$", log, re.M)
@@ -135,7 +137,7 @@ def main():
             reasons[r] += c
         dotted = "GooseCrypto." + mod.replace("/", ".")
         status = "no output" if not text else (
-            "fails: " + failed[dotted] if dotted in failed else "ok" if dotted in built or not lake_log else "not built")
+            "fails: " + failed[dotted] if dotted in failed else "ok" if finished or not lake_log else "unknown")
         main_reason = next((r for r, _ in own.most_common() if r != "calls a skipped function"), "")
         rows.append((f, len(names), len(done), len(skipped), status, main_reason))
         totals["fns"] += len(names)

@@ -16,14 +16,19 @@ and the translations checked against test vectors.
   rest (`scripts/coverage.py`).
 
 ```
-scripts/gen.sh                            # hiss on every file (FOLLOW=1: following imports)
-lake build 2>&1 | tee build.log           # the modules and the tests
-python3 scripts/coverage.py build.log     # COVERAGE.md
+make            # gen, test and coverage
+make gen        # hiss on every goose-crypto/*.goose (FOLLOW=1: following imports)
+make build      # lake build: every module and the tests
+make test       # the tests alone
+make coverage   # COVERAGE.md, from a lake build of everything
+make check      # gen, then fail if GooseCrypto/ differs from what is committed
+make clean      # lake's build output
 ```
 
-`scripts/gen.sh` takes hiss from its argument, `$HISS` or `../hiss.git/bin/hiss`.
-Lake fetches hiss's Lean runtime (`Hiss`) at the release that wrote the
-modules, v0.5.0.
+The translator is `../hiss.git/bin/hiss` beside this repository, or
+`make gen HISS=path/to/hiss`. Lake fetches hiss's Lean runtime (`Hiss`) at
+the release that wrote the modules, v0.5.0. `make build` fails while some
+translations do not compile; `COVERAGE.md` lists them.
 
 ## ChaCha20
 
