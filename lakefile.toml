@@ -1,0 +1,17 @@
+name = "goose-crypto-lean"
+defaultTargets = ["GooseCrypto", "Tests"]
+
+# hiss's Lean runtime (Hiss.Res, the Goose semantics), at the release whose
+# translator wrote GooseCrypto/*.lean.
+[[require]]
+name = "hiss"
+git = "https://github.com/Lemon4ksan/hiss.git"
+rev = "v0.5.0"
+subDir = "lean"
+
+[[lean_lib]]
+name = "GooseCrypto"
+
+# Checks of the translations against test vectors.
+[[lean_lib]]
+name = "Tests"
