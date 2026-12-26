@@ -7,17 +7,26 @@
 #   make test       the tests alone (Tests/)
 #   make coverage   COVERAGE.md, from a lake build of everything (build.log)
 #   make check      gen, then fail if GooseCrypto/ differs from what is committed
+#   make difftest   each translated function natively and in Lean on random inputs (DIFFTEST.md; CASES=24; K=text: again for the files whose path has it, the rest kept)
 #   make clean      lake's build output and build.log
 #
 # HISS is the translator: ../hiss.git/bin/hiss beside this repository, or
-# say which (make gen HISS=../hiss-dev.git/bin/hiss). LAKE and PYTHON are
-# the other tools.
+# say which (make gen HISS=../hiss-dev.git/bin/hiss). HISS_LEAN takes hiss's
+# Lean runtime from a checkout's lean/ instead of the release lakefile.toml
+# pins, for a translator newer than it (make all HISS=../hiss-dev.git/bin/hiss
+# HISS_LEAN=../hiss-dev.git/lean). LAKE and PYTHON are the other tools.
 
 HISS   ?= ../hiss.git/bin/hiss
 LAKE   ?= lake
 PYTHON ?= python3
+CASES  ?= 24
+HISS_LEAN ?=
 
-.PHONY: help all gen build test coverage check clean
+# With HISS_LEAN, every lake call takes the runtime from there.
+LAKEX    = $(LAKE) $(if $(HISS_LEAN),--packages=build/hiss-packages.json)
+OVERRIDE = $(if $(HISS_LEAN),override)
+
+.PHONY: help all gen build test coverage check difftest override clean
 
 # The lines above that start "#   make", and the translator in use.
 help:
@@ -30,21 +39,28 @@ all: gen test coverage
 gen:
 	HISS=$(HISS) FOLLOW=$(FOLLOW) ./scripts/gen.sh
 
-build:
-	$(LAKE) build
+build: $(OVERRIDE)
+	$(LAKEX) build
 
-test:
-	$(LAKE) build Tests
+test: $(OVERRIDE)
+	$(LAKEX) build Tests
 
 # lake build fails while some translations do not compile: the log says
 # which, and coverage.py reads it.
-coverage:
-	$(LAKE) build > build.log 2>&1 || true
+coverage: $(OVERRIDE)
+	$(LAKEX) build > build.log 2>&1 || true
 	$(PYTHON) scripts/coverage.py build.log
 
 check: gen
 	git diff --exit-code --stat -- GooseCrypto GooseCrypto.lean
 
+difftest: $(OVERRIDE)
+	$(PYTHON) scripts/difftest.py --cases $(CASES) $(if $(K),-k $(K)) $(if $(HISS_LEAN),--lake-packages build/hiss-packages.json)
+
+override:
+	@mkdir -p build
+	@$(PYTHON) scripts/lake_override.py $(HISS_LEAN) > build/hiss-packages.json
+
 clean:
 	$(LAKE) clean
-	rm -f build.log
+	rm -rf build.log build

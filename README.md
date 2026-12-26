@@ -23,6 +23,7 @@ make build      # lake build: every module and the tests
 make test       # the tests alone
 make coverage   # COVERAGE.md, from a lake build of everything
 make check      # gen, then fail if GooseCrypto/ differs from what is committed
+make difftest   # each translated function natively and in Lean on random inputs
 make clean      # lake's build output
 ```
 
@@ -31,6 +32,39 @@ The translator is `../hiss.git/bin/hiss` beside this repository, or
 the release that wrote the modules, v0.6.0, and all 75 modules compile with
 it. Should a translation not compile, `make build` fails and `COVERAGE.md`
 lists it.
+
+A translator newer than that release can need the runtime that came with
+it: `HISS_LEAN` takes it from a hiss checkout's `lean/` instead, through
+`lake --packages`, and leaves `lakefile.toml` alone
+(`make all HISS=../hiss.git/bin/hiss HISS_LEAN=../hiss.git/lean`).
+
+## Differential tests
+
+A translation that compiles is well typed, not necessarily faithful: hiss is
+not verified. `scripts/difftest.py` (`make difftest`) runs each translated
+function on random inputs twice, natively in goose-crypto v1.0.0 itself
+and in its Lean translation, and compares the results case by case, aborts
+included (a Goose abort is a Res error in Lean). It takes the functions
+whose parameters and results are integers, bools and arrays of them; a
+mutable parameter is compared after the call, as hiss returns it.
+`DIFFTEST.md` has the results, and the functions left out with the reason.
+
+A case that gives no result for 60 seconds is not counted, nor one that runs
+out of memory or stack on one side, a limit Lean's semantics does not have;
+an abort on one side where the other ran out is listed as inconclusive.
+Each file's results are kept in `build/difftest/results/`, so
+`make difftest K=bignum/mldsa` tests the files whose path has that text
+again and rewrites `DIFFTEST.md` with the others' results kept. The drivers,
+a Goose program and a Lean one for each file, and their logs are in
+`build/difftest/`.
+
+On hiss 0.6.0's translations, 8,798 of 8,804 cases agree in 572
+functions. The 6 that differ are tls/schedule.goose's `set48`, which
+appends to a `u8[..48]`: past 48 bytes Goose aborts and the translation
+goes on. hiss 0.6.0 emits a bounded buffer's growth unchecked; the fix,
+found by this test, is on hiss branch `fix/bounded-buffer-capacity` and in
+no release yet. Two cases time out on both sides: `chunk_of` with base 0
+or 1 loops forever in Goose too, a base its callers never pass.
 
 ## ChaCha20
 
