@@ -500,31 +500,34 @@ def run_once(cmd, first_wait, wait):
     """(exit code or None for killed, stdout, stderr) of cmd, killed when no
     new case line comes for `wait` seconds (`first_wait` for the first)."""
     import selectors
+    import signal
     import time
     # A session of its own, so that a stall kills the whole group: lake env
-    # starts lean as a child, which killing lake alone leaves running.
-    p = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True)
-    sel = selectors.DefaultSelector()
-    sel.register(p.stdout, selectors.EVENT_READ, "out")
-    sel.register(p.stderr, selectors.EVENT_READ, "err")
-    bufs, open_n, last, seen = {"out": b"", "err": b""}, 2, time.monotonic(), False
-    while open_n:
-        limit = (wait if seen else first_wait) - (time.monotonic() - last)
-        if limit <= 0:
-            import signal
-            os.killpg(p.pid, signal.SIGKILL)
-            p.wait()
-            return None, bufs["out"].decode(errors="replace"), bufs["err"].decode(errors="replace")
-        for key, _ in sel.select(timeout=min(limit, 5)):
-            chunk = os.read(key.fileobj.fileno(), 65536)
-            if not chunk:
-                sel.unregister(key.fileobj)
-                open_n -= 1
-                continue
-            bufs[key.data] += chunk
-            if key.data == "out" and b"case " in chunk:
-                last, seen = time.monotonic(), True
-    return p.wait(), bufs["out"].decode(errors="replace"), bufs["err"].decode(errors="replace")
+    # starts lean as a child, which killing lake alone leaves running. Both
+    # are closed on the way out: a selector sits in a reference cycle, so
+    # only the cycle collector would close it, and with it the pipes of a
+    # stalled run, a few hundred runs after a 256-file limit has run out.
+    with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          start_new_session=True) as p, selectors.DefaultSelector() as sel:
+        sel.register(p.stdout, selectors.EVENT_READ, "out")
+        sel.register(p.stderr, selectors.EVENT_READ, "err")
+        bufs, open_n, last, seen = {"out": b"", "err": b""}, 2, time.monotonic(), False
+        while open_n:
+            limit = (wait if seen else first_wait) - (time.monotonic() - last)
+            if limit <= 0:
+                os.killpg(p.pid, signal.SIGKILL)
+                p.wait()
+                return None, bufs["out"].decode(errors="replace"), bufs["err"].decode(errors="replace")
+            for key, _ in sel.select(timeout=min(limit, 5)):
+                chunk = os.read(key.fileobj.fileno(), 65536)
+                if not chunk:
+                    sel.unregister(key.fileobj)
+                    open_n -= 1
+                    continue
+                bufs[key.data] += chunk
+                if key.data == "out" and b"case " in chunk:
+                    last, seen = time.monotonic(), True
+        return p.wait(), bufs["out"].decode(errors="replace"), bufs["err"].decode(errors="replace")
 
 
 def run_cases(cmd, n, log, crash, first_wait=60, wait=60):
