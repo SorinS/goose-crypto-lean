@@ -14,11 +14,12 @@
 # say which (make gen HISS=../hiss-dev.git/bin/hiss). HISS_LEAN takes hiss's
 # Lean runtime from a checkout's lean/ instead of the release lakefile.toml
 # pins, for a translator newer than it (make all HISS=../hiss-dev.git/bin/hiss
-# HISS_LEAN=../hiss-dev.git/lean). LAKE and PYTHON are the other tools.
+# HISS_LEAN=../hiss-dev.git/lean). LAKE, GO and PYTHON are the other tools.
 
 HISS   ?= ../hiss.git/bin/hiss
 LAKE   ?= lake
 PYTHON ?= python3
+GO     ?= go
 CASES  ?= 24
 HISS_LEAN ?=
 
@@ -55,7 +56,7 @@ check: gen
 	git diff --exit-code --stat -- GooseCrypto GooseCrypto.lean
 
 difftest: $(OVERRIDE)
-	$(PYTHON) scripts/difftest.py --cases $(CASES) $(if $(K),-k $(K)) $(if $(HISS_LEAN),--lake-packages build/hiss-packages.json)
+	$(GO) run scripts/difftest.go -cases $(CASES) $(if $(K),-k $(K)) $(if $(HISS_LEAN),-lake-packages build/hiss-packages.json)
 
 override:
 	@mkdir -p build

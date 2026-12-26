@@ -41,8 +41,9 @@ it: `HISS_LEAN` takes it from a hiss checkout's `lean/` instead, through
 ## Differential tests
 
 A translation that compiles is well typed, not necessarily faithful: hiss is
-not verified. `scripts/difftest.py` (`make difftest`) runs each translated
-function on random inputs twice, natively in goose-crypto v1.0.0 itself
+not verified. `scripts/difftest.go` (`make difftest`, which needs Go; it
+uses the standard library only) runs each translated function on random
+inputs twice, natively in goose-crypto v1.0.0 itself
 and in its Lean translation, and compares the results case by case, aborts
 included (a Goose abort is a Res error in Lean). It takes the functions
 whose parameters and results are integers, bools and arrays of them; a
@@ -58,12 +59,11 @@ again and rewrites `DIFFTEST.md` with the others' results kept. The drivers,
 a Goose program and a Lean one for each file, and their logs are in
 `build/difftest/`.
 
-On hiss 0.6.0's translations, 8,798 of 8,804 cases agree in 572
-functions. The 6 that differ are tls/schedule.goose's `set48`, which
+On hiss 0.6.0's translations, 8,801 of 8,804 cases agree in 572
+functions. The 3 that differ are tls/schedule.goose's `set48`, which
 appends to a `u8[..48]`: past 48 bytes Goose aborts and the translation
 goes on. hiss 0.6.0 emits a bounded buffer's growth unchecked; the fix,
-found by this test, is on hiss branch `fix/bounded-buffer-capacity` and in
-no release yet. Two cases time out on both sides: `chunk_of` with base 0
+found by this test, is merged upstream (hiss #13) for the next release. Two cases time out on both sides: `chunk_of` with base 0
 or 1 loops forever in Goose too, a base its callers never pass.
 
 ## ChaCha20
