@@ -28,8 +28,9 @@ make clean      # lake's build output
 
 The translator is `../hiss.git/bin/hiss` beside this repository, or
 `make gen HISS=path/to/hiss`. Lake fetches hiss's Lean runtime (`Hiss`) at
-the release that wrote the modules, v0.5.0. `make build` fails while some
-translations do not compile; `COVERAGE.md` lists them.
+the release that wrote the modules, v0.6.0, and all 75 modules compile with
+it. Should a translation not compile, `make build` fails and `COVERAGE.md`
+lists it.
 
 ## ChaCha20
 
