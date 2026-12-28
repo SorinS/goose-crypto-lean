@@ -393,6 +393,11 @@ func specsOf(rel string) ([]spec, map[string]string, error) {
 		if strings.HasPrefix(bare, "_") || strings.Contains(bare, "__") {
 			continue // helpers, overloads and generic copies
 		}
+		// A Goose name Lean or hiss's output reads otherwise is primed
+		// (get'); the Lean driver calls it so, the Goose one as written.
+		if p := strings.TrimSuffix(bare, "'"); p != bare && len(items[p]) > 0 && len(items[bare]) == 0 {
+			bare = p
+		}
 		cands := items[bare]
 		if len(cands) != 1 {
 			if len(cands) > 0 {
