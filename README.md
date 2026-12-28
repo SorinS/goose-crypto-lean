@@ -31,26 +31,37 @@ The translator is `../hiss-dev.git/bin/hiss` beside this repository, or
 `make gen HISS=path/to/hiss`: hiss on the `dev` branch of the user's fork
 (github.com/SorinS/hiss), 0.7.0 with our fixes, which says `hiss
 0.7.0+dev`. Lake fetches hiss's Lean runtime (`Hiss`) at the commit that
-wrote the modules, dev's 8d3a7cc, which lakefile.toml pins by SHA (the
+wrote the modules, dev's ce5a3c7, which lakefile.toml pins by SHA (the
 branch only moves forward, so the commit stays fetchable), and all 75
 modules compile with it. Should a translation not compile, `make build`
-fails and `COVERAGE.md` lists it.
+fails and `COVERAGE.md` lists it. A source hiss exits 1 on, reporting
+errors in it, still counts with the module hiss wrote.
 
 Another translator can need the runtime that came with it: `HISS_LEAN`
 takes it from a hiss checkout's `lean/` instead, through `lake --packages`,
 and leaves `lakefile.toml` alone (`make all HISS=/tmp/hiss-x/bin/hiss
 HISS_LEAN=/tmp/hiss-x/lean`, a worktree of hiss-dev.git at another commit).
 
-With dev, hiss translates 525 of goose-crypto's 2133 functions (24%), Lean
-rejects none of them, all 75 modules compile, and the tests pass as they
-were. With 0.6.0, 521 (24%), also all 75 modules. The four more are
+With dev at ce5a3c7, hiss translates 527 of goose-crypto's 2133 functions
+(24%), Lean rejects none of them, all 75 modules compile, and the tests pass
+as they were. dev at 8d3a7cc translated 525, and 0.6.0 521, also with all
+75 modules compiling. 8d3a7cc's four more than 0.6.0 are
 bignum/slhdsa.goose's `slhdsa_name` and `slhdsa_set_of_name`, x509.goose's
 `slhdsa_oid` and x509/constraints.goose's `strip_dot`, which 0.6.0 skipped
-for non-byte indexing or for calling such a function; nothing 0.6.0
-translated is skipped. `COVERAGE.md` counts skip reasons by cause, as
-gslib-lean does: dev names the type and, for a struct it leaves out, the
-field that sinks it ("parameter type const Conn&: field Conn.kx: Kex"),
-which is 346 of the 1608 skips.
+for non-byte indexing or for calling such a function; ce5a3c7's two more
+are bignum/bcrypt.goose's `bcrypt_b64_value` and ssh/keys.goose's
+`rsa_hash`, which use constants hiss declares now. Nothing an earlier hiss
+translated is skipped.
+
+`COVERAGE.md` counts skip reasons by cause, as gslib-lean does: dev names
+the type and, for a struct it leaves out, the field that sinks it
+("parameter type const Conn&: field Conn.kx: Kex"), which is 346 of the 1606
+skips. Since ce5a3c7 hiss also reports each other declaration it leaves
+out, and `COVERAGE.md` counts them by kind and cause: 31 structs, 16
+constants and 9 global variables. goose-crypto's 41 `extern fn`s (39 of
+them the cpu module's C kernels, 2 in x509/pool.goose) have effects, which
+hiss declares only with `--io`, so it skips them, and the 34 functions that
+call them.
 
 ## Differential tests
 
@@ -73,9 +84,13 @@ again and rewrites `DIFFTEST.md` with the others' results kept. The drivers,
 a Goose program and a Lean one for each file, and their logs are in
 `build/difftest/`.
 
-On dev's translations, all 8,900 cases agree, in 576 functions. Two cases
-time out on both sides: `chunk_of` with base 0 or 1 loops forever in Goose
-too, a base its callers never pass.
+On dev's translations at ce5a3c7, all 9,456 cases agree, in 1086 functions
+and constants. Two cases time out on both sides: `chunk_of` with base 0 or 1
+loops forever in Goose too, a base its callers never pass. dev at 8d3a7cc
+tested 576 (8,900 cases, all agreeing); ce5a3c7 declares every constant it
+translates, used or not, and 508 more constants are tested (a case each),
+with ce5a3c7's two more functions; every function tested before agrees as
+it did.
 
 With hiss 0.6.0, 8,801 of 8,804 cases agreed, in 572 functions. The 3 that
 differed were tls/schedule.goose's `set48`, which appends to a `u8[..48]`:
