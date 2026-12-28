@@ -1,12 +1,14 @@
 name = "goose-crypto-lean"
 defaultTargets = ["GooseCrypto", "Tests"]
 
-# hiss's Lean runtime (Hiss.Res, the Goose semantics), at the release whose
-# translator wrote GooseCrypto/*.lean.
+# hiss's Lean runtime (Hiss.Res, the Goose semantics), at the commit whose
+# translator wrote GooseCrypto/*.lean: the dev branch of the user's fork,
+# hiss 0.7.0 with our fixes (`hiss 0.7.0+dev`). Pinned by SHA: the branch
+# only moves forward, so a pinned commit stays fetchable.
 [[require]]
 name = "hiss"
-git = "https://github.com/Lemon4ksan/hiss.git"
-rev = "v0.6.0"
+git = "https://github.com/SorinS/hiss"
+rev = "8d3a7cc048939f858696c18ec174afb8c6ed4b16"
 subDir = "lean"
 
 [[lean_lib]]
