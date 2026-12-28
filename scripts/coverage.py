@@ -56,6 +56,7 @@ SUBJECT = [
     ("assignment to global mutable variable", "assignment to a global mutable variable"),
     ("calls extern fn", "a call to an extern fn with effects (hiss lean --io)"),
     ("struct literal", "struct literal"),
+    ("constant", "a constant hiss does not declare"),
 ]
 DROPPED = ": a struct hiss leaves out, for a field's type"
 
@@ -214,10 +215,11 @@ def main():
             return "call to an unknown function"
         for prefix, cause in SUBJECT:
             if text == prefix or text.startswith(prefix + " ") or text.startswith(prefix + ":"):
-                if cause in ("parameter type", "return type", "local type") and ": field " in text:
+                if cause in ("parameter type", "return type", "local type", "struct literal") and ": field " in text:
                     return cause + DROPPED
                 return cause
-        return text
+        # Another reason: without the subject newer hiss names after a colon.
+        return re.sub(r"`[^`]*`", "`…`", text.split(": ")[0]).strip()
 
     rows, reasons, totals = [], collections.Counter(), collections.Counter()
     types = {"parameter type": collections.Counter(), "return type": collections.Counter()}
