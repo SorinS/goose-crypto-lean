@@ -6,7 +6,10 @@ and why (the "-- hiss: skipped NAME: REASON (FILE:LINE:COL)" lines at the
 top of each module). With LAKE_LOG, a `lake build` log, also whether each
 module compiles.
 
-A skip's reason is hiss's own, grouped: a call to an unknown function is
+A skip's reason is hiss's own, counted by its cause: without the name,
+type or field newer hiss puts after it ("parameter type const Conn&:
+field Conn.kx: Kex" is a parameter type, of a struct hiss leaves out for
+a field's type), as gslib-lean counts. A call to an unknown function is
 split into the cpu module's C kernels, a function of another goose-crypto
 module (each file is translated alone), the Goose standard library, and
 anything else. "Calls a skipped function" is counted apart: it goes away
@@ -21,9 +24,37 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 SRC = os.path.join(ROOT, "goose-crypto")
 
 FN = re.compile(r"^(?:(?:inline|simd|export|recursive|checkfree)\s+)*fn\s+(?:\w+::)?(\w+)\s*[<(]", re.M)
-DEF = re.compile(r"^(?:(?:private|protected|partial|noncomputable)\s+)*def\s+([\w']+)", re.M)
-SKIP = re.compile(r"^-- hiss: skipped (\w+): (.*) \(([^()]*):(\d+):(\d+)\)$", re.M)
+DEF = re.compile(r"^(?:(?:private|protected|partial|noncomputable)\s+)*def\s+(«[^»]+»|[\w']+)", re.M)
+SKIP = re.compile(r"^-- hiss: skipped («[^»\n]+»|[\w']+): (.*) \(([^()\n]*):(\d+):(\d+)\)$", re.M)
 UNKNOWN = re.compile(r"call to unknown or stdlib fn ([\w:]+)")
+
+# The reasons hiss writes with what they are about after them, and the
+# cause each is counted under; the specific prefixes before the general.
+SUBJECT = [
+    ("calls skipped fn", "calls a skipped function"),
+    ("parameter type", "parameter type"),
+    ("return type", "return type"),
+    ("local type", "local type"),
+    ("unknown identifier", "unknown identifier"),
+    ("unresolved qualified symbol", "unresolved qualified symbol"),
+    ("field default", "field default"),
+    ("default value of", "default value"),
+    ("default argument", "default argument"),
+    ("write through reference binding", "write through reference binding"),
+    ("write through for &x binder", "write through a for &x binder"),
+    ("variant payload binder", "variant payload binder"),
+    ("construct hiss does not parse", "a construct hiss does not parse"),
+    ("global mutable variable", "global mutable variable"),
+]
+DROPPED = ": a struct hiss leaves out, for a field's type"
+
+
+def base_of(d, names):
+    """The Goose function a Lean definition translates: itself, an overload
+    or generic copy name__..., or a name hiss primes because Lean reads it
+    otherwise (get')."""
+    d = d.strip("«»").split("__")[0]
+    return d[:-1] if d.endswith("'") and d[:-1] in names else d
 
 
 def type_at(path, line, col, why):
@@ -99,6 +130,7 @@ def main():
             failed[m] = err.group(1)[:90] if err else "failed"
 
     def reason_of(text, f):
+        text = re.sub(r"^(unsupported )+", "", text.strip())
         m = UNKNOWN.search(text)
         if m:
             callee = m.group(1)
@@ -110,9 +142,12 @@ def main():
             if "::" not in callee or callee.startswith("std::"):
                 return "call into the Goose standard library"
             return "call to an unknown function"
-        if text.startswith("unsupported calls skipped fn"):
-            return "calls a skipped function"
-        return re.sub(r"^(unsupported )+", "", text)
+        for prefix, cause in SUBJECT:
+            if text == prefix or text.startswith(prefix + " ") or text.startswith(prefix + ":"):
+                if cause in ("parameter type", "return type", "local type") and ": field " in text:
+                    return cause + DROPPED
+                return cause
+        return text
 
     rows, reasons, totals = [], collections.Counter(), collections.Counter()
     types = {"parameter type": collections.Counter(), "return type": collections.Counter()}
@@ -122,15 +157,17 @@ def main():
         mod = module_of(f)
         lean = os.path.join(ROOT, "GooseCrypto", mod + ".lean")
         text = open(lean, encoding="utf-8").read() if os.path.exists(lean) else ""
-        defs = {d.split("__")[0] for d in DEF.findall(text)}
+        defs = {base_of(d, names) for d in DEF.findall(text)}
         skipped = {}
         for name, why, src, line, col in SKIP.findall(text):
+            name = base_of(name, names)
             if name in names and name not in skipped:
                 skipped[name] = reason_of(why, f)
-                if skipped[name] in types:
-                    t = type_at(os.path.join(ROOT, src), int(line), int(col), skipped[name])
-                    types[skipped[name]][t] += 1
-                    families[skipped[name]][family(t)] += 1
+                kind = skipped[name].split(":")[0]   # a struct left out: its parameter or return type
+                if kind in types:
+                    t = type_at(os.path.join(ROOT, src), int(line), int(col), kind)
+                    types[kind][t] += 1
+                    families[kind][family(t)] += 1
         done = [n for n in names if n in defs and n not in skipped]
         own = collections.Counter(skipped.values())
         for r, c in own.items():
