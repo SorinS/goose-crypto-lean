@@ -36,6 +36,30 @@ def PRINTABLE_STRING : UInt32 := 0x13
 
 def IA5_STRING : UInt32 := 0x16
 
+def OID : UInt32 := 0x06
+
+def ENUMERATED : UInt32 := 0x0a
+
+def T61_STRING : UInt32 := 0x14
+
+def VISIBLE_STRING : UInt32 := 0x1a
+
+def UNIVERSAL_STRING : UInt32 := 0x1c
+
+def BMP_STRING : UInt32 := 0x1e
+
+def SEQUENCE : UInt32 := 0x30
+
+def SET : UInt32 := 0x31
+
+def CLASS_UNIVERSAL : UInt8 := 0
+
+def CLASS_APPLICATION : UInt8 := 1
+
+def CLASS_CONTEXT : UInt8 := 2
+
+def CLASS_PRIVATE : UInt8 := 3
+
 structure Tlv where
   tag : UInt32
   cls : UInt8

@@ -18,4 +18,8 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Nacl
 
+def SECRETBOX_OVERHEAD : Int64 := 16
+
+def BOX_ANONYMOUS_OVERHEAD : Int64 := 48
+
 end GooseCrypto.Bignum.Nacl

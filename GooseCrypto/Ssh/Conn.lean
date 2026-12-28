@@ -117,6 +117,11 @@
 -- hiss: skipped server_feed: unsupported generic fn (goose-crypto/ssh/conn.goose:2004:50)
 -- hiss: skipped client_rekey: unsupported parameter type ssh::Conn&: field Conn.kx: Kex (goose-crypto/ssh/conn.goose:2009:29)
 -- hiss: skipped server_rekey: unsupported parameter type ssh::Conn&: field Conn.kx: Kex (goose-crypto/ssh/conn.goose:2011:29)
+-- hiss: skipped struct ClientConfig: unsupported field ClientConfig.keys: PrivateKey[..4] (goose-crypto/ssh/conn.goose:117:5)
+-- hiss: skipped struct ServerConfig: unsupported field ServerConfig.host_keys: PrivateKey[..4] (goose-crypto/ssh/conn.goose:162:5)
+-- hiss: skipped struct Conn: unsupported field Conn.kx: Kex (goose-crypto/ssh/conn.goose:224:5)
+-- hiss: skipped struct Event: unsupported field Event.data: Rd (goose-crypto/ssh/conn.goose:322:52)
+-- hiss: skipped struct KexLists: unsupported field KexLists.kex: ssh::Rd (goose-crypto/ssh/conn.goose:576:31)
 import Hiss
 open Hiss
 namespace GooseCrypto.Ssh.Conn
@@ -132,6 +137,110 @@ def HOST_KEY_CHANGED : Int64 := 2
 def HOST_KEY_REVOKED : Int64 := 3
 
 def HOST_KEY_MISMATCH : Int64 := 4
+
+def IDENTIFICATION : Array UInt8 := (#[83, 83, 72, 45, 50, 46, 48, 45, 71, 111, 111, 115, 101] : Array UInt8)
+
+def HOST_KEY_ALGS : Array UInt8 := (#[115, 115, 104, 45, 101, 100, 50, 53, 53, 49, 57, 44, 101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 50, 53, 54, 44, 101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 51, 56, 52, 44, 101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 53, 50, 49, 44, 114, 115, 97, 45, 115, 104, 97, 50, 45, 53, 49, 50, 44, 114, 115, 97, 45, 115, 104, 97, 50, 45, 50, 53, 54, 44, 115, 115, 104, 45, 114, 115, 97] : Array UInt8)
+
+def USER_SIG_ALGS : Array UInt8 := (#[115, 115, 104, 45, 101, 100, 50, 53, 53, 49, 57, 44, 101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 50, 53, 54, 44, 101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 51, 56, 52, 44, 101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 53, 50, 49, 44, 114, 115, 97, 45, 115, 104, 97, 50, 45, 53, 49, 50, 44, 114, 115, 97, 45, 115, 104, 97, 50, 45, 50, 53, 54, 44, 115, 115, 104, 45, 114, 115, 97] : Array UInt8)
+
+def HOST_KEY_CHECK_KNOWN_HOSTS : Int64 := 0
+
+def HOST_KEY_CHECK_FIXED : Int64 := 1
+
+def HOST_KEY_CHECK_INSECURE : Int64 := 2
+
+def HOST_KEY_CHECK_ASK : Int64 := 3
+
+def EV_AUTHENTICATED : UInt8 := 1
+
+def EV_BANNER : UInt8 := 2
+
+def EV_CHANNEL_OPEN : UInt8 := 3
+
+def EV_CHANNEL_OPENED : UInt8 := 4
+
+def EV_CHANNEL_OPEN_FAILED : UInt8 := 5
+
+def EV_DATA : UInt8 := 6
+
+def EV_EXTENDED_DATA : UInt8 := 7
+
+def EV_EOF : UInt8 := 8
+
+def EV_CLOSE : UInt8 := 9
+
+def EV_REQUEST : UInt8 := 10
+
+def EV_REQUEST_REPLY : UInt8 := 11
+
+def EV_EXIT_STATUS : UInt8 := 12
+
+def EV_EXIT_SIGNAL : UInt8 := 13
+
+def EV_WINDOW : UInt8 := 14
+
+def EV_GLOBAL_REQUEST : UInt8 := 15
+
+def EV_GLOBAL_REPLY : UInt8 := 20
+
+def EV_DISCONNECT : UInt8 := 16
+
+def EV_HOST_KEY : UInt8 := 17
+
+def EV_HOST_KEY_UNKNOWN : UInt8 := 19
+
+def EV_PASSWORD_NEEDED : UInt8 := 18
+
+def ST_VERSION : Int64 := 0
+
+def ST_KEX : Int64 := 1
+
+def ST_SERVICE : Int64 := 2
+
+def ST_AUTH : Int64 := 3
+
+def ST_CONNECTED : Int64 := 4
+
+def ST_CLOSED : Int64 := 5
+
+def ST_FAILED : Int64 := 6
+
+def CH_OPENING : Int64 := 1
+
+def CH_PEER_OPENING : Int64 := 2
+
+def CH_OPEN : Int64 := 3
+
+def CHANNEL_WINDOW : UInt32 := 2097152
+
+def CHANNEL_MAX_PACKET : UInt32 := 32768
+
+def MAX_CHANNELS : Int64 := 64
+
+def AUTH_NONE : Int64 := 0
+
+def AUTH_PK_QUERY : Int64 := 1
+
+def AUTH_PK_SIGNED : Int64 := 2
+
+def AUTH_PASSWORD : Int64 := 3
+
+def AUTH_KBD : Int64 := 4
+
+def AUTH_WAIT_PASSWORD : Int64 := 5
+
+def REKEY_PACKETS : Int64 := 2147483648
+
+def MAX_PACKETS : Int64 := 4294967294
+
+def OPEN_ADMINISTRATIVELY_PROHIBITED : UInt32 := 1
+
+def OPEN_CONNECT_FAILED : UInt32 := 2
+
+def OPEN_UNKNOWN_CHANNEL_TYPE : UInt32 := 3
+
+def OPEN_RESOURCE_SHORTAGE : UInt32 := 4
 
 structure Channel where
   state : Int64

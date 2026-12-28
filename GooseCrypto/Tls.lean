@@ -57,6 +57,102 @@ def TLS_RSA_WITH_AES_256_CBC_SHA : UInt16 := 0x0035
 
 def TLS_RSA_WITH_AES_128_CBC_SHA256 : UInt16 := 0x003c
 
+def CT_CHANGE_CIPHER_SPEC : UInt8 := 20
+
+def CT_ALERT : UInt8 := 21
+
+def CT_HANDSHAKE : UInt8 := 22
+
+def CT_APPLICATION_DATA : UInt8 := 23
+
+def HS_HELLO_REQUEST : UInt8 := 0
+
+def HS_CLIENT_HELLO : UInt8 := 1
+
+def HS_SERVER_HELLO : UInt8 := 2
+
+def HS_NEW_SESSION_TICKET : UInt8 := 4
+
+def HS_END_OF_EARLY_DATA : UInt8 := 5
+
+def HS_ENCRYPTED_EXTENSIONS : UInt8 := 8
+
+def HS_CERTIFICATE : UInt8 := 11
+
+def HS_SERVER_KEY_EXCHANGE : UInt8 := 12
+
+def HS_CERTIFICATE_REQUEST : UInt8 := 13
+
+def HS_SERVER_HELLO_DONE : UInt8 := 14
+
+def HS_CERTIFICATE_VERIFY : UInt8 := 15
+
+def HS_CLIENT_KEY_EXCHANGE : UInt8 := 16
+
+def HS_FINISHED : UInt8 := 20
+
+def HS_KEY_UPDATE : UInt8 := 24
+
+def HS_MESSAGE_HASH : UInt8 := 254
+
+def ALERT_WARNING : UInt8 := 1
+
+def ALERT_FATAL : UInt8 := 2
+
+def ALERT_CLOSE_NOTIFY : UInt8 := 0
+
+def ALERT_UNEXPECTED_MESSAGE : UInt8 := 10
+
+def ALERT_BAD_RECORD_MAC : UInt8 := 20
+
+def ALERT_RECORD_OVERFLOW : UInt8 := 22
+
+def ALERT_HANDSHAKE_FAILURE : UInt8 := 40
+
+def ALERT_BAD_CERTIFICATE : UInt8 := 42
+
+def ALERT_UNSUPPORTED_CERTIFICATE : UInt8 := 43
+
+def ALERT_CERTIFICATE_REVOKED : UInt8 := 44
+
+def ALERT_CERTIFICATE_EXPIRED : UInt8 := 45
+
+def ALERT_ILLEGAL_PARAMETER : UInt8 := 47
+
+def ALERT_UNKNOWN_CA : UInt8 := 48
+
+def ALERT_DECODE_ERROR : UInt8 := 50
+
+def ALERT_DECRYPT_ERROR : UInt8 := 51
+
+def ALERT_PROTOCOL_VERSION : UInt8 := 70
+
+def ALERT_INAPPROPRIATE_FALLBACK : UInt8 := 86
+
+def ALERT_INTERNAL_ERROR : UInt8 := 80
+
+def ALERT_NO_RENEGOTIATION : UInt8 := 100
+
+def ALERT_MISSING_EXTENSION : UInt8 := 109
+
+def ALERT_UNSUPPORTED_EXTENSION : UInt8 := 110
+
+def ALERT_UNRECOGNIZED_NAME : UInt8 := 112
+
+def ALERT_CERTIFICATE_REQUIRED : UInt8 := 116
+
+def ALERT_NO_APPLICATION_PROTOCOL : UInt8 := 120
+
+def ALERT_ECH_REQUIRED : UInt8 := 121
+
+def VERSION_TLS12 : UInt16 := 0x0303
+
+def VERSION_TLS13 : UInt16 := 0x0304
+
+def TLS_FALLBACK_SCSV : UInt16 := 0x5600
+
+def TLS_EMPTY_RENEGOTIATION_INFO_SCSV : UInt16 := 0x00ff
+
 structure Suite where
   id : UInt16
   hash : Int64
@@ -65,6 +161,10 @@ structure Suite where
   kx : Int64
   mac : Int64
   deriving DecidableEq, Repr, Inhabited
+
+def DEFAULT_SUITES : Array UInt16 := #[TLS_AES_128_GCM_SHA256, TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256]
+
+def DEFAULT_SUITES12 : Array UInt16 := #[0xc02b, 0xc02f, 0xc02c, 0xc030, 0xcca9, 0xcca8, 0xc009, 0xc013, 0xc00a, 0xc014]
 
 def suite_of (id' : UInt16) (hash : Int64) (aead : Int64) (key_len : Int64) (kx : Int64) (mac : Int64) : Suite × Bool := Id.run do
   return (({ id := id', hash := hash, aead := aead, key_len := key_len, kx := kx, mac := mac } : Suite), true)

@@ -29,7 +29,7 @@
 -- hiss: skipped ct_zero_above: unsupported call to unknown or stdlib fn bignum::ct_is_zero_u32 (goose-crypto/bignum/rsa.goose:251:12)
 -- hiss: skipped ct_inverse_check: unsupported call to unknown or stdlib fn bignum::ct_mul (goose-crypto/bignum/rsa.goose:262:5)
 -- hiss: skipped rsa_key_from_limbs: unsupported call to unknown or stdlib fn bignum::big_of (goose-crypto/bignum/rsa.goose:282:43)
--- hiss: skipped random_bits_vartime: unsupported return type bignum::BigInt (goose-crypto/bignum/rsa.goose:390:53)
+-- hiss: skipped random_bits_vartime: unsupported return type bignum::BigInt: unknown type bignum::BigInt (goose-crypto/bignum/rsa.goose:390:53)
 -- hiss: skipped random_range_vartime: unsupported untyped parameter (goose-crypto/bignum/rsa.goose:399:40)
 -- hiss: skipped random_below: unsupported call to unknown or stdlib fn ::random_bytes (goose-crypto/bignum/rsa.goose:418:16)
 -- hiss: skipped miller_rabin_vartime: unsupported untyped parameter (goose-crypto/bignum/rsa.goose:427:40)
@@ -82,6 +82,12 @@ structure RsaPrivateKey where
   r2 : Array UInt32 := #[]
   r2p : Array UInt32 := #[]
   r2q : Array UInt32 := #[]
+  deriving DecidableEq, Repr, Inhabited
+
+structure RsaPublicKey where
+  n : Array UInt32 := #[]
+  e : Array UInt32 := #[]
+  r2 : Array UInt32 := #[]
   deriving DecidableEq, Repr, Inhabited
 
 def zero_limbs (n : Int64) : Res (Array UInt32) := do

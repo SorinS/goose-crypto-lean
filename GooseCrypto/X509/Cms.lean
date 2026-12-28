@@ -2,7 +2,7 @@
 -- hiss: skipped tlvs_ok: unsupported call to unknown or stdlib fn asn1::read (goose-crypto/x509/cms.goose:98:21)
 -- hiss: skipped cms_set_of: unsupported call to unknown or stdlib fn asn1::read (goose-crypto/x509/cms.goose:113:21)
 -- hiss: skipped cms_digest_alg_id: unsupported call to unknown or stdlib fn asn1::put_oid (goose-crypto/x509/cms.goose:154:5)
--- hiss: skipped cms_digest_of: unsupported parameter type asn1::Tlv (goose-crypto/x509/cms.goose:164:36)
+-- hiss: skipped cms_digest_of: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/cms.goose:164:36)
 -- hiss: skipped cms_hash: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:178:56)
 -- hiss: skipped cms_encap: unsupported call to unknown or stdlib fn asn1::put_oid (goose-crypto/x509/cms.goose:186:5)
 -- hiss: skipped cms_content_info: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:193:54)
@@ -10,8 +10,8 @@
 -- hiss: skipped cms_attr: unsupported call to unknown or stdlib fn asn1::put_oid (goose-crypto/x509/cms.goose:214:9)
 -- hiss: skipped cms_capabilities: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:221:39)
 -- hiss: skipped cms_signed_attrs_with: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:235:122)
--- hiss: skipped cms_sign: unsupported parameter type const Cert& (goose-crypto/x509/cms.goose:275:62)
--- hiss: skipped cms_sign: unsupported parameter type const Cert& (goose-crypto/x509/cms.goose:282:62)
+-- hiss: skipped cms_sign: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/cms.goose:275:62)
+-- hiss: skipped cms_sign: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/cms.goose:282:62)
 -- hiss: skipped cms_sign: unsupported generic fn (goose-crypto/x509/cms.goose:288:4)
 -- hiss: skipped cms_sign: unsupported generic fn (goose-crypto/x509/cms.goose:295:4)
 -- hiss: skipped cms_unsigned: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:383:69)
@@ -19,7 +19,7 @@
 -- hiss: skipped cms_certs: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:436:14)
 -- hiss: skipped cms_content: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:449:16)
 -- hiss: skipped cms_signed: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:452:15)
--- hiss: skipped cms_sid_matches: unsupported parameter type asn1::Tlv (goose-crypto/x509/cms.goose:455:49)
+-- hiss: skipped cms_sid_matches: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/cms.goose:455:49)
 -- hiss: skipped cms_verify: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:474:15)
 -- hiss: skipped cms_verify_with_certs: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:483:26)
 -- hiss: skipped cms_verify_detached: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:492:24)
@@ -29,13 +29,53 @@
 -- hiss: skipped cms_der: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:656:33)
 -- hiss: skipped cms_der_close: unsupported calls skipped fn cms_join_octets (goose-crypto/x509/cms.goose:745:17)
 -- hiss: skipped cms_join_octets: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:774:55)
--- hiss: skipped cms_octets: unsupported parameter type asn1::Tlv (goose-crypto/x509/cms.goose:788:44)
+-- hiss: skipped cms_octets: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/cms.goose:788:44)
 -- hiss: skipped cms_signed_attr: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:803:20)
 -- hiss: skipped cms_certs_only: unsupported return type u8[>..] (goose-crypto/x509/cms.goose:830:61)
 -- hiss: skipped cms_crls: unsupported parameter type const SignedData&: field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:858:13)
+-- hiss: skipped struct SignedData: unsupported field SignedData.content_type: asn1::Tlv (goose-crypto/x509/cms.goose:85:5)
 import Hiss
 open Hiss
 namespace GooseCrypto.X509.Cms
+
+def OID_CMS_DATA : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 55, 46, 49] : Array UInt8)
+
+def OID_CMS_SIGNED_DATA : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 55, 46, 50] : Array UInt8)
+
+def OID_CMS_CONTENT_TYPE : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 57, 46, 51] : Array UInt8)
+
+def OID_CMS_MESSAGE_DIGEST : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 57, 46, 52] : Array UInt8)
+
+def OID_RSA_ENCRYPTION : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 49, 46, 49] : Array UInt8)
+
+def OID_CMS_SIGNING_TIME : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 57, 46, 53] : Array UInt8)
+
+def OID_SMIME_CAPABILITIES : Array UInt8 := (#[49, 46, 50, 46, 56, 52, 48, 46, 49, 49, 51, 53, 52, 57, 46, 49, 46, 57, 46, 49, 53] : Array UInt8)
+
+def OID_ED25519 : Array UInt8 := (#[49, 46, 51, 46, 49, 48, 49, 46, 49, 49, 50] : Array UInt8)
+
+def OID_SHAKE128 : Array UInt8 := (#[50, 46, 49, 54, 46, 56, 52, 48, 46, 49, 46, 49, 48, 49, 46, 51, 46, 52, 46, 50, 46, 49, 49] : Array UInt8)
+
+def OID_SHAKE256 : Array UInt8 := (#[50, 46, 49, 54, 46, 56, 52, 48, 46, 49, 46, 49, 48, 49, 46, 51, 46, 52, 46, 50, 46, 49, 50] : Array UInt8)
+
+def OID_SHAKE256_LEN : Array UInt8 := (#[50, 46, 49, 54, 46, 56, 52, 48, 46, 49, 46, 49, 48, 49, 46, 51, 46, 52, 46, 50, 46, 49, 56] : Array UInt8)
+
+def OID_ED448 : Array UInt8 := (#[49, 46, 51, 46, 49, 48, 49, 46, 49, 49, 51] : Array UInt8)
+
+def CMS_SHAKE128 : Int64 := 4128
+
+def CMS_SHAKE256 : Int64 := 4256
+
+def CMS_SHAKE256_LEN : Int64 := 4257
+
+structure CmsSignOptions where
+  detached : Bool := false
+  signing_time : Int64 := -1
+  capabilities : Bool := false
+  by_key_id : Bool := false
+  no_certs : Bool := false
+  extra_attrs : Array UInt8 := (#[] : Array UInt8)
+  deriving DecidableEq, Repr, Inhabited
 
 def cms_less (a : Array UInt8) (b : Array UInt8) : Res Bool := do
   let mut i : Int64 := 0

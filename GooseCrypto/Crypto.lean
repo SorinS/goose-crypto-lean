@@ -3,4 +3,6 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Crypto
 
+def VERSION : Array UInt8 := (#[49, 46, 48, 46, 48] : Array UInt8)
+
 end GooseCrypto.Crypto

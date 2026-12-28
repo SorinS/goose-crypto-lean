@@ -6,9 +6,30 @@
 -- hiss: skipped crl_covers: unsupported parameter type const Crl&: field Crl.tbs: asn1::Tlv (goose-crypto/x509/crl.goose:226:15)
 -- hiss: skipped check_crl: unsupported parameter type const Crl&: field Crl.tbs: asn1::Tlv (goose-crypto/x509/crl.goose:235:14)
 -- hiss: skipped crl_lookup: unsupported parameter type const Crl&: field Crl.tbs: asn1::Tlv (goose-crypto/x509/crl.goose:252:15)
--- hiss: skipped revocation_status: unsupported parameter type const Cert& (goose-crypto/x509/crl.goose:283:22)
+-- hiss: skipped revocation_status: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/crl.goose:283:22)
+-- hiss: skipped struct Crl: unsupported field Crl.tbs: asn1::Tlv (goose-crypto/x509/crl.goose:31:5)
 import Hiss
 open Hiss
 namespace GooseCrypto.X509.Crl
+
+def REASON_UNSPECIFIED : Int64 := 0
+
+def REASON_KEY_COMPROMISE : Int64 := 1
+
+def REASON_CA_COMPROMISE : Int64 := 2
+
+def REASON_AFFILIATION_CHANGED : Int64 := 3
+
+def REASON_SUPERSEDED : Int64 := 4
+
+def REASON_CESSATION_OF_OPERATION : Int64 := 5
+
+def REASON_CERTIFICATE_HOLD : Int64 := 6
+
+def REASON_REMOVE_FROM_CRL : Int64 := 8
+
+def REASON_PRIVILEGE_WITHDRAWN : Int64 := 9
+
+def REASON_AA_COMPROMISE : Int64 := 10
 
 end GooseCrypto.X509.Crl

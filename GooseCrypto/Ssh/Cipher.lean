@@ -11,9 +11,24 @@
 -- hiss: skipped seal_packet: unsupported parameter type PacketCipher&: field PacketCipher.aes: bignum::Aes (goose-crypto/ssh/cipher.goose:157:16)
 -- hiss: skipped packet_length: unsupported parameter type const PacketCipher&: field PacketCipher.aes: bignum::Aes (goose-crypto/ssh/cipher.goose:199:18)
 -- hiss: skipped open_packet: unsupported parameter type PacketCipher&: field PacketCipher.aes: bignum::Aes (goose-crypto/ssh/cipher.goose:226:16)
+-- hiss: skipped struct PacketCipher: unsupported field PacketCipher.aes: bignum::Aes (goose-crypto/ssh/cipher.goose:46:5)
 import Hiss
 open Hiss
 namespace GooseCrypto.Ssh.Cipher
+
+def CIPHER_NONE : Int64 := 0
+
+def CIPHER_CHACHA20_POLY1305 : Int64 := 1
+
+def CIPHER_AES_GCM : Int64 := 2
+
+def CIPHER_AES_CTR : Int64 := 3
+
+def CIPHERS : Array UInt8 := (#[97, 101, 115, 49, 50, 56, 45, 103, 99, 109, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 97, 101, 115, 50, 53, 54, 45, 103, 99, 109, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 99, 104, 97, 99, 104, 97, 50, 48, 45, 112, 111, 108, 121, 49, 51, 48, 53, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 97, 101, 115, 49, 50, 56, 45, 99, 116, 114, 44, 97, 101, 115, 49, 57, 50, 45, 99, 116, 114, 44, 97, 101, 115, 50, 53, 54, 45, 99, 116, 114] : Array UInt8)
+
+def MACS : Array UInt8 := (#[104, 109, 97, 99, 45, 115, 104, 97, 50, 45, 50, 53, 54, 45, 101, 116, 109, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 104, 109, 97, 99, 45, 115, 104, 97, 50, 45, 53, 49, 50, 45, 101, 116, 109, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 104, 109, 97, 99, 45, 115, 104, 97, 50, 45, 50, 53, 54, 44, 104, 109, 97, 99, 45, 115, 104, 97, 50, 45, 53, 49, 50, 44, 104, 109, 97, 99, 45, 115, 104, 97, 49] : Array UInt8)
+
+def MAX_PACKET_LEN : Int64 := 262144
 
 def cipher_sizes (name : Array UInt8) : Int64 × Int64 × Bool := Id.run do
   if name == (#[99, 104, 97, 99, 104, 97, 50, 48, 45, 112, 111, 108, 121, 49, 51, 48, 53, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109] : Array UInt8) then

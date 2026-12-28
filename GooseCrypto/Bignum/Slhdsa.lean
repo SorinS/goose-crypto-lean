@@ -4,8 +4,8 @@
 -- hiss: skipped slh_sha256_run: unsupported calls skipped fn slh_sha256_compress (goose-crypto/bignum/slhdsa.goose:200:19)
 -- hiss: skipped slh_sha512_run: unsupported calls skipped fn slh_sha512_compress (goose-crypto/bignum/slhdsa.goose:213:19)
 -- hiss: skipped slh_sha2: unsupported field or index assignment (goose-crypto/bignum/slhdsa.goose:244:13)
--- hiss: skipped slh_sha256_compress: unsupported non-byte indexing (goose-crypto/bignum/slhdsa.goose:392:119)
--- hiss: skipped slh_sha512_compress: unsupported non-byte indexing (goose-crypto/bignum/slhdsa.goose:613:125)
+-- hiss: skipped slh_sha256_compress: unsupported index of a value of a type hiss does not infer: SHA256_K (goose-crypto/bignum/slhdsa.goose:392:119)
+-- hiss: skipped slh_sha512_compress: unsupported index of a value of a type hiss does not infer: SHA512_K (goose-crypto/bignum/slhdsa.goose:613:125)
 -- hiss: skipped slh_hash: unsupported calls skipped fn slh_shake (goose-crypto/bignum/slhdsa.goose:652:19)
 -- hiss: skipped slh_prf: unsupported calls skipped fn slh_hash (goose-crypto/bignum/slhdsa.goose:658:19)
 -- hiss: skipped slh_prf_msg: unsupported return type u8[>..] (goose-crypto/bignum/slhdsa.goose:661:117)
@@ -39,6 +39,48 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Slhdsa
 
+def SLHDSA_SHA2_128S : Int64 := 1
+
+def SLHDSA_SHA2_128F : Int64 := 2
+
+def SLHDSA_SHA2_192S : Int64 := 3
+
+def SLHDSA_SHA2_192F : Int64 := 4
+
+def SLHDSA_SHA2_256S : Int64 := 5
+
+def SLHDSA_SHA2_256F : Int64 := 6
+
+def SLHDSA_SHAKE_128S : Int64 := 7
+
+def SLHDSA_SHAKE_128F : Int64 := 8
+
+def SLHDSA_SHAKE_192S : Int64 := 9
+
+def SLHDSA_SHAKE_192F : Int64 := 10
+
+def SLHDSA_SHAKE_256S : Int64 := 11
+
+def SLHDSA_SHAKE_256F : Int64 := 12
+
+def SLHDSA_PH_SHAKE128 : Int64 := 4128
+
+def SLHDSA_PH_SHAKE256 : Int64 := 4256
+
+def SLH_WOTS_HASH : UInt32 := 0
+
+def SLH_WOTS_PK : UInt32 := 1
+
+def SLH_TREE : UInt32 := 2
+
+def SLH_FORS_TREE : UInt32 := 3
+
+def SLH_FORS_ROOTS : UInt32 := 4
+
+def SLH_WOTS_PRF : UInt32 := 5
+
+def SLH_FORS_PRF : UInt32 := 6
+
 structure SlhParams where
   set : Int64
   n : Int64
@@ -50,6 +92,14 @@ structure SlhParams where
   m : Int64
   len : Int64
   shake : Bool
+  deriving DecidableEq, Repr, Inhabited
+
+structure SlhCtx where
+  p : SlhParams
+  pk_seed : Array UInt8
+  sk_seed : Array UInt8
+  st256 : Array UInt32
+  st512 : Array UInt64
   deriving DecidableEq, Repr, Inhabited
 
 def slhdsa_set_ok (set' : Int64) : Bool := Id.run do

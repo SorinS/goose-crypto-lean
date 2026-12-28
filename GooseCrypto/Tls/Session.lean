@@ -10,6 +10,10 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Tls.Session
 
+def MAX_TICKET_LIFETIME : Int64 := 604800
+
+def TICKET_AAD : Array UInt8 := (#[103, 111, 111, 115, 101, 32, 116, 108, 115, 32, 116, 105, 99, 107, 101, 116, 32, 118, 51] : Array UInt8)
+
 structure Session where
   version : UInt16
   suite : UInt16
@@ -30,6 +34,21 @@ structure Session where
 structure SessRd where
   pos : Int64
   bad : Bool
+  deriving DecidableEq, Repr, Inhabited
+
+structure TicketState where
+  version : UInt16
+  suite : UInt16
+  psk : Array UInt8
+  ems : Bool
+  created : Int64
+  age_add : UInt32
+  lifetime : Int64
+  alpn : Array UInt8
+  sni : Array UInt8
+  client_not_after : Int64
+  client_verified : Bool
+  client_chain : Array UInt8
   deriving DecidableEq, Repr, Inhabited
 
 def session_usable (s : Session) (server_name : Array UInt8) (now_ms : Int64) : Res Bool := do

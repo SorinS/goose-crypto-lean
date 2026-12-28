@@ -14,6 +14,12 @@ structure Md4 where
   total : UInt64
   deriving DecidableEq, Repr, Inhabited
 
+def MD4_X2 : Array UInt8 := #[0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]
+
+def MD4_X3 : Array UInt8 := #[0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15]
+
+def MD4_S : Array UInt32 := #[3, 7, 11, 19, 3, 5, 9, 13, 3, 9, 11, 15]
+
 def md4_init : Md4 := Id.run do
   return ({ h := #[0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476], buf := (Array.replicate 64 (0)), used := 0, total := 0 } : Md4)
 

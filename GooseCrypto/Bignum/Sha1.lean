@@ -10,7 +10,8 @@
 -- hiss: skipped sha1_final: unsupported non-identifier mutable ref argument (goose-crypto/bignum/sha1.goose:196:32)
 -- hiss: skipped sha1: unsupported calls skipped fn sha1_update (goose-crypto/bignum/sha1.goose:203:4)
 -- hiss: skipped sha1_blocks_hw: unsupported call to unknown or stdlib fn cpu::hardware_sha1 (goose-crypto/bignum/sha1.goose:218:9)
--- hiss: skipped sha1_avx2: unsupported global mutable variable (goose-crypto/bignum/sha1.goose:227:8)
+-- hiss: skipped sha1_avx2: unsupported global mutable variable sha1_soft_only (goose-crypto/bignum/sha1.goose:227:8)
+-- hiss: skipped var sha1_soft_only: unsupported global mutable variable (goose-crypto/bignum/sha1.goose:212:20)
 import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Sha1

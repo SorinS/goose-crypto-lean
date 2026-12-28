@@ -29,10 +29,19 @@
 -- hiss: skipped sign: unsupported generic fn (goose-crypto/x509/keys.goose:736:4)
 -- hiss: skipped is_external: unsupported parameter type const PrivateKey&: field PrivateKey.dsa: bignum::DsaKey (goose-crypto/x509/keys.goose:749:16)
 -- hiss: skipped external_key: unsupported return type PrivateKey: field PrivateKey.dsa: bignum::DsaKey (goose-crypto/x509/keys.goose:755:39)
--- hiss: skipped external_key: unsupported parameter type const Cert& (goose-crypto/x509/keys.goose:767:17)
+-- hiss: skipped external_key: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/keys.goose:767:17)
+-- hiss: skipped struct PrivateKey: unsupported field PrivateKey.dsa: bignum::DsaKey (goose-crypto/x509/keys.goose:55:63)
 import Hiss
 open Hiss
 namespace GooseCrypto.X509.Keys
+
+structure SignRequest where
+  alg : Int64
+  hash : Int64
+  data : Array UInt8
+  salt_len : Int64 := -1
+  context : Array UInt8 := (#[] : Array UInt8)
+  deriving DecidableEq, Repr, Inhabited
 
 def mldsa_oid (set' : Int64) : Array UInt8 := Id.run do
   if set' == 44 then

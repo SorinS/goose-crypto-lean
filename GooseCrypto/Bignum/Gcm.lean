@@ -19,6 +19,7 @@
 -- hiss: skipped aes_gcm_decrypt: unsupported parameter type const AesGcm&: field AesGcm.aes: Aes (goose-crypto/bignum/gcm.goose:371:20)
 -- hiss: skipped aes_gcm_seal: unsupported return type u8[>..] (goose-crypto/bignum/gcm.goose:407:44)
 -- hiss: skipped aes_gcm_open: unsupported return type u8[>..] (goose-crypto/bignum/gcm.goose:418:41)
+-- hiss: skipped struct AesGcm: unsupported field AesGcm.aes: Aes (goose-crypto/bignum/gcm.goose:23:17)
 import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Gcm

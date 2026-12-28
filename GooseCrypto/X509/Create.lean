@@ -12,27 +12,54 @@
 -- hiss: skipped eku_oid: unsupported unresolved qualified symbol x509::EKU_ANY (goose-crypto/x509/create.goose:215:15)
 -- hiss: skipped key_id: unsupported return type u8[>..] (goose-crypto/x509/create.goose:226:46)
 -- hiss: skipped put_extensions: unsupported call to unknown or stdlib fn asn1::put_bool (goose-crypto/x509/create.goose:241:22)
--- hiss: skipped signed: unsupported parameter type const x509::PrivateKey& (goose-crypto/x509/create.goose:339:63)
+-- hiss: skipped signed: unsupported parameter type const x509::PrivateKey&: unknown type x509::PrivateKey (goose-crypto/x509/create.goose:339:63)
 -- hiss: skipped signed: unsupported generic fn (goose-crypto/x509/create.goose:344:17)
--- hiss: skipped pick_alg: unsupported parameter type const x509::PrivateKey& (goose-crypto/x509/create.goose:356:51)
--- hiss: skipped create_certificate: unsupported parameter type const Cert& (goose-crypto/x509/create.goose:367:62)
+-- hiss: skipped pick_alg: unsupported parameter type const x509::PrivateKey&: unknown type x509::PrivateKey (goose-crypto/x509/create.goose:356:51)
+-- hiss: skipped create_certificate: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/create.goose:367:62)
 -- hiss: skipped create_certificate: unsupported generic fn (goose-crypto/x509/create.goose:373:4)
--- hiss: skipped create_certificate: unsupported parameter type const PrivateKey& (goose-crypto/x509/create.goose:381:62)
+-- hiss: skipped create_certificate: unsupported parameter type const PrivateKey&: unknown type PrivateKey (goose-crypto/x509/create.goose:381:62)
 -- hiss: skipped create_certificate: unsupported generic fn (goose-crypto/x509/create.goose:387:4)
 -- hiss: skipped create_certificate_impl: unsupported generic fn (goose-crypto/x509/create.goose:393:17)
--- hiss: skipped create_csr: unsupported parameter type const PrivateKey& (goose-crypto/x509/create.goose:463:55)
+-- hiss: skipped create_csr: unsupported parameter type const PrivateKey&: unknown type PrivateKey (goose-crypto/x509/create.goose:463:55)
 -- hiss: skipped create_csr: unsupported generic fn (goose-crypto/x509/create.goose:468:4)
--- hiss: skipped create_csr: unsupported parameter type const PrivateKey& (goose-crypto/x509/create.goose:477:55)
+-- hiss: skipped create_csr: unsupported parameter type const PrivateKey&: unknown type PrivateKey (goose-crypto/x509/create.goose:477:55)
 -- hiss: skipped create_csr: unsupported generic fn (goose-crypto/x509/create.goose:482:4)
 -- hiss: skipped parse_csr: unsupported return type Csr: field Csr.subject: asn1::Tlv (goose-crypto/x509/create.goose:516:35)
 -- hiss: skipped csr_attribute: unsupported parameter type const Csr&: field Csr.subject: asn1::Tlv (goose-crypto/x509/create.goose:567:18)
 -- hiss: skipped check_csr: unsupported parameter type const Csr&: field Csr.subject: asn1::Tlv (goose-crypto/x509/create.goose:588:14)
 -- hiss: skipped csr_dns_names: unsupported parameter type const Csr&: field Csr.subject: asn1::Tlv (goose-crypto/x509/create.goose:602:18)
--- hiss: skipped create_crl: unsupported parameter type const Cert& (goose-crypto/x509/create.goose:620:15)
+-- hiss: skipped create_crl: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/create.goose:620:15)
 -- hiss: skipped create_crl: unsupported generic fn (goose-crypto/x509/create.goose:626:4)
+-- hiss: skipped struct Csr: unsupported field Csr.subject: asn1::Tlv (goose-crypto/x509/create.goose:455:5)
 import Hiss
 open Hiss
 namespace GooseCrypto.X509.Create
+
+structure Template where
+  serial : Array UInt8 := (#[] : Array UInt8)
+  not_before : Int64 := 0
+  not_after : Int64 := 0
+  subject : Array UInt8 := (#[] : Array UInt8)
+  sig_alg : Int64 := 0
+  sig_hash : Int64 := 0
+  basic_constraints : Bool := false
+  is_ca : Bool := false
+  path_len : Int64 := -1
+  key_usage : UInt32 := 0
+  ext_key_usage : UInt32 := 0
+  san : Array UInt8 := (#[] : Array UInt8)
+  permitted : Array UInt8 := (#[] : Array UInt8)
+  excluded : Array UInt8 := (#[] : Array UInt8)
+  policies : Array (Array UInt8) := #[]
+  crl_urls : Array (Array UInt8) := #[]
+  extra : Array UInt8 := (#[] : Array UInt8)
+  deriving DecidableEq, Repr, Inhabited
+
+structure Revoked where
+  serial : Array UInt8 := (#[] : Array UInt8)
+  time : Int64 := 0
+  reason : Int64 := -1
+  deriving DecidableEq, Repr, Inhabited
 
 def attr_oid (name : Array UInt8) : Array UInt8 := Id.run do
   if name == (#[67, 78] : Array UInt8) then

@@ -4,15 +4,27 @@
 -- hiss: skipped wildcard_meets: unsupported calls skipped fn dns_within (goose-crypto/x509/constraints.goose:46:17)
 -- hiss: skipped email_within: unsupported call to unknown or stdlib fn eq_nocase (goose-crypto/x509/constraints.goose:64:49)
 -- hiss: skipped uri_within: unsupported call to unknown or stdlib fn eq_nocase (goose-crypto/x509/constraints.goose:89:12)
--- hiss: skipped fold: unsupported parameter type asn1::Tlv (goose-crypto/x509/constraints.goose:105:40)
--- hiss: skipped rdn_equal: unsupported parameter type asn1::Tlv (goose-crypto/x509/constraints.goose:119:44)
--- hiss: skipped dn_within: unsupported parameter type asn1::Tlv (goose-crypto/x509/constraints.goose:140:44)
--- hiss: skipped within: unsupported parameter type asn1::Tlv (goose-crypto/x509/constraints.goose:150:52)
--- hiss: skipped check_name: unsupported parameter type const x509::Cert& (goose-crypto/x509/constraints.goose:165:28)
--- hiss: skipped check_name_constraints: unsupported parameter type const Cert& (goose-crypto/x509/constraints.goose:201:27)
+-- hiss: skipped fold: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/constraints.goose:105:40)
+-- hiss: skipped rdn_equal: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/constraints.goose:119:44)
+-- hiss: skipped dn_within: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/constraints.goose:140:44)
+-- hiss: skipped within: unsupported parameter type asn1::Tlv: unknown type asn1::Tlv (goose-crypto/x509/constraints.goose:150:52)
+-- hiss: skipped check_name: unsupported parameter type const x509::Cert&: unknown type x509::Cert (goose-crypto/x509/constraints.goose:165:28)
+-- hiss: skipped check_name_constraints: unsupported parameter type const Cert&: unknown type Cert (goose-crypto/x509/constraints.goose:201:27)
 import Hiss
 open Hiss
 namespace GooseCrypto.X509.Constraints
+
+def GN_OTHER : UInt32 := 0
+
+def GN_EMAIL : UInt32 := 1
+
+def GN_DNS : UInt32 := 2
+
+def GN_DIRECTORY : UInt32 := 4
+
+def GN_URI : UInt32 := 6
+
+def GN_IP : UInt32 := 7
 
 def strip_dot (s : Array UInt8) : Res (Array UInt8) := do
   let _h0 ← if (Hiss.len s) > 0 then do

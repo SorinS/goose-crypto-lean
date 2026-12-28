@@ -5,7 +5,7 @@
 -- hiss: skipped dsa_y: unsupported return type u8[>..] (goose-crypto/bignum/dsa.goose:34:31)
 -- hiss: skipped dsa_x: unsupported return type u8[>..] (goose-crypto/bignum/dsa.goose:35:31)
 -- hiss: skipped dsa_be: unsupported untyped parameter (goose-crypto/bignum/dsa.goose:37:26)
--- hiss: skipped dsa_width: unsupported call to unknown or stdlib fn bignum::bit_len (goose-crypto/bignum/dsa.goose:39:55)
+-- hiss: skipped dsa_width: unsupported operator on a value of a type hiss does not infer: (bignum::bit_len(bignum::from_bytes_be(b)) + ... (goose-crypto/bignum/dsa.goose:39:54)
 -- hiss: skipped dsa_key_from: unsupported call to unknown or stdlib fn from_bytes_be (goose-crypto/bignum/dsa.goose:45:14)
 -- hiss: skipped dsa_in_range: unsupported call to unknown or stdlib fn zero_limbs (goose-crypto/bignum/dsa.goose:77:14)
 -- hiss: skipped dsa_random_scalar: unsupported return type u8[>..] (goose-crypto/bignum/dsa.goose:85:56)
@@ -33,6 +33,12 @@ structure DsaKey where
   g : Array UInt8 := (#[] : Array UInt8)
   y : Array UInt8 := (#[] : Array UInt8)
   x : Array UInt8 := (#[] : Array UInt8)
+  deriving DecidableEq, Repr, Inhabited
+
+structure DsaModQ where
+  q : Array UInt32
+  r2 : Array UInt32
+  m0i : UInt32
   deriving DecidableEq, Repr, Inhabited
 
 def dsa_public (k : DsaKey) : DsaKey := Id.run do

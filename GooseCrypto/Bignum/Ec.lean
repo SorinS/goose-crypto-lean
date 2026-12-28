@@ -32,21 +32,21 @@
 -- hiss: skipped ec_r2: unsupported call to unknown or stdlib fn bignum::mont_r2 (goose-crypto/bignum/ec.goose:433:5)
 -- hiss: skipped ec_curve: unsupported call to unknown or stdlib fn bignum::mont_m0i (goose-crypto/bignum/ec.goose:449:13)
 -- hiss: skipped ec_build_p224: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:481:19)
--- hiss: skipped p224: unsupported non-scalar const (goose-crypto/bignum/ec.goose:509:22)
+-- hiss: skipped p224: unsupported constant bignum_detail::EC_P224: initializer: call to ec_build_p224 (goose-crypto/bignum/ec.goose:509:22)
 -- hiss: skipped ec_build_p256: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:512:19)
--- hiss: skipped p256: unsupported non-scalar const (goose-crypto/bignum/ec.goose:541:22)
+-- hiss: skipped p256: unsupported constant bignum_detail::EC_P256: initializer: call to ec_build_p256 (goose-crypto/bignum/ec.goose:541:22)
 -- hiss: skipped ec_build_p384: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:544:19)
--- hiss: skipped p384: unsupported non-scalar const (goose-crypto/bignum/ec.goose:569:22)
+-- hiss: skipped p384: unsupported constant bignum_detail::EC_P384: initializer: call to ec_build_p384 (goose-crypto/bignum/ec.goose:569:22)
 -- hiss: skipped ec_build_p521: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:572:19)
--- hiss: skipped p521: unsupported non-scalar const (goose-crypto/bignum/ec.goose:597:22)
+-- hiss: skipped p521: unsupported constant bignum_detail::EC_P521: initializer: call to ec_build_p521 (goose-crypto/bignum/ec.goose:597:22)
 -- hiss: skipped ec_build_bp256: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:600:19)
--- hiss: skipped bp256: unsupported non-scalar const (goose-crypto/bignum/ec.goose:625:23)
+-- hiss: skipped bp256: unsupported constant bignum_detail::EC_BP256: initializer: call to ec_build_bp256 (goose-crypto/bignum/ec.goose:625:23)
 -- hiss: skipped ec_build_bp384: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:628:19)
--- hiss: skipped bp384: unsupported non-scalar const (goose-crypto/bignum/ec.goose:653:23)
+-- hiss: skipped bp384: unsupported constant bignum_detail::EC_BP384: initializer: call to ec_build_bp384 (goose-crypto/bignum/ec.goose:653:23)
 -- hiss: skipped ec_build_bp512: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:656:19)
--- hiss: skipped bp512: unsupported non-scalar const (goose-crypto/bignum/ec.goose:681:23)
+-- hiss: skipped bp512: unsupported constant bignum_detail::EC_BP512: initializer: call to ec_build_bp512 (goose-crypto/bignum/ec.goose:681:23)
 -- hiss: skipped ec_build_secp256k1: unsupported calls skipped fn ec_curve (goose-crypto/bignum/ec.goose:685:19)
--- hiss: skipped secp256k1: unsupported non-scalar const (goose-crypto/bignum/ec.goose:710:27)
+-- hiss: skipped secp256k1: unsupported constant bignum_detail::EC_SECP256K1: initializer: call to ec_build_secp256k1 (goose-crypto/bignum/ec.goose:710:27)
 -- hiss: skipped ec_infinity: unsupported calls skipped fn to_mont (goose-crypto/bignum/ec.goose:712:4)
 -- hiss: skipped ec_generator: unsupported calls skipped fn to_mont (goose-crypto/bignum/ec.goose:718:4)
 -- hiss: skipped ec_add: unsupported calls skipped fn ec_add_m3 (goose-crypto/bignum/ec.goose:726:4)
@@ -130,6 +130,16 @@
 -- hiss: skipped ecdsa_sig_from_der: unsupported return type u8[>..] (goose-crypto/bignum/ec.goose:2167:61)
 -- hiss: skipped ecdsa_sig_from_der_into: unsupported calls skipped fn sig_from_der (goose-crypto/bignum/ec.goose:2173:4)
 -- hiss: skipped sig_from_der: unsupported return type u8[>..] (goose-crypto/bignum/ec.goose:2181:63)
+-- hiss: skipped let EC_P224: unsupported initializer: call to ec_build_p224 (goose-crypto/bignum/ec.goose:508:45)
+-- hiss: skipped let EC_P256: unsupported initializer: call to ec_build_p256 (goose-crypto/bignum/ec.goose:536:45)
+-- hiss: skipped let EC_P384: unsupported initializer: call to ec_build_p384 (goose-crypto/bignum/ec.goose:568:45)
+-- hiss: skipped let EC_P521: unsupported initializer: call to ec_build_p521 (goose-crypto/bignum/ec.goose:596:45)
+-- hiss: skipped let EC_BP256: unsupported initializer: call to ec_build_bp256 (goose-crypto/bignum/ec.goose:624:46)
+-- hiss: skipped let EC_BP384: unsupported initializer: call to ec_build_bp384 (goose-crypto/bignum/ec.goose:652:46)
+-- hiss: skipped let EC_BP512: unsupported initializer: call to ec_build_bp512 (goose-crypto/bignum/ec.goose:680:46)
+-- hiss: skipped let EC_SECP256K1: unsupported initializer: call to ec_build_secp256k1 (goose-crypto/bignum/ec.goose:709:50)
+-- hiss: skipped struct FCurve: unsupported generic struct (goose-crypto/bignum/ec.goose:831:23)
+-- hiss: skipped struct FPoint: unsupported generic struct (goose-crypto/bignum/ec.goose:832:23)
 import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Ec
@@ -155,6 +165,12 @@ structure Curve where
   tx : Array (Array UInt32)
   ty : Array (Array UInt32)
   a_is_minus3 : Bool
+  deriving DecidableEq, Repr, Inhabited
+
+structure EcPoint where
+  x : Array UInt32
+  y : Array UInt32
+  z : Array UInt32
   deriving DecidableEq, Repr, Inhabited
 
 def ec_zero (c : Curve) : Res (Array UInt32) := do

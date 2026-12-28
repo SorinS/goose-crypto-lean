@@ -10,12 +10,20 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Camellia
 
+def CAMELLIA_LANES_S2 : UInt32 := 0x48
+
+def CAMELLIA_LANES_S3 : UInt32 := 0x24
+
+def CAMELLIA_LANES_S4 : UInt32 := 0x12
+
 structure Camellia where
   rounds : Int64
   kw : Array UInt64
   k : Array UInt64
   ke : Array UInt64
   deriving DecidableEq, Repr, Inhabited
+
+def CAMELLIA_SIGMA : Array UInt64 := #[0xA09E667F3BCC908B, 0xB67AE8584CAA73B2, 0xC6EF372FE94F82BE, 0x54FF53A5F1D36F1C, 0x10E527FADE682D1D, 0xB05688C2B3E6C1FD]
 
 def camellia_transpose (x0 : UInt64) : UInt64 := Id.run do
   let mut x := x0

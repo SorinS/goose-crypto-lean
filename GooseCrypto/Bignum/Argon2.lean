@@ -10,6 +10,12 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Argon2
 
+def ARGON2D : Int64 := 0
+
+def ARGON2I : Int64 := 1
+
+def ARGON2ID : Int64 := 2
+
 def le32_bytes (out : Array UInt8) (x : Int64) : Array UInt8 := Id.run do
   let mut out := out
   for _h0 in [0 : Hiss.rangeCount (0) (4)] do

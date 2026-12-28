@@ -23,6 +23,12 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Chacha20
 
+def CHACHA20_POLY1305_MAX : Int64 := 274877906880
+
+def POLY_M44 : UInt64 := 0xfffffffffff
+
+def POLY_M42 : UInt64 := 0x3ffffffffff
+
 structure Poly1305 where
   r : Array UInt64
   h : Array UInt64

@@ -2,37 +2,45 @@
 -- hiss: skipped scheme_fits12: unsupported unresolved qualified symbol x509::KEY_RSA (goose-crypto/tls/handshake12.goose:52:16)
 -- hiss: skipped pick_scheme12: unsupported call to unknown or stdlib fn offered_scheme (goose-crypto/tls/handshake12.goose:67:24)
 -- hiss: skipped cv_alg12: unsupported unresolved qualified symbol x509::SCHEME_ECDSA_SECP256R1_SHA256 (goose-crypto/tls/handshake12.goose:73:13)
--- hiss: skipped cv_sign12: unsupported parameter type const x509::PrivateKey& (goose-crypto/tls/handshake12.goose:87:26)
+-- hiss: skipped cv_sign12: unsupported parameter type const x509::PrivateKey&: unknown type x509::PrivateKey (goose-crypto/tls/handshake12.goose:87:26)
 -- hiss: skipped cv_sign12: unsupported generic fn (goose-crypto/tls/handshake12.goose:92:16)
--- hiss: skipped cv_verify12: unsupported parameter type const x509::Cert& (goose-crypto/tls/handshake12.goose:106:28)
--- hiss: skipped verify12: unsupported parameter type const x509::Cert& (goose-crypto/tls/handshake12.goose:113:25)
+-- hiss: skipped cv_verify12: unsupported parameter type const x509::Cert&: unknown type x509::Cert (goose-crypto/tls/handshake12.goose:106:28)
+-- hiss: skipped verify12: unsupported parameter type const x509::Cert&: unknown type x509::Cert (goose-crypto/tls/handshake12.goose:113:25)
 -- hiss: skipped kx_fits: unsupported unresolved qualified symbol tls::KX_ECDHE_ECDSA (goose-crypto/tls/handshake12.goose:125:14)
--- hiss: skipped keys12: unsupported parameter type const tls::Conn& (goose-crypto/tls/handshake12.goose:137:23)
--- hiss: skipped send_ccs12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:153:27)
--- hiss: skipped change_cipher_spec12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:162:37)
--- hiss: skipped send_finished12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:173:32)
+-- hiss: skipped keys12: unsupported parameter type const tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:137:23)
+-- hiss: skipped send_ccs12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:153:27)
+-- hiss: skipped change_cipher_spec12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:162:37)
+-- hiss: skipped send_finished12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:173:32)
 -- hiss: skipped certificate_message12: unsupported return type u8[>..] (goose-crypto/tls/handshake12.goose:182:61)
--- hiss: skipped read_certificates12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:203:36)
--- hiss: skipped peer_leaf: unsupported parameter type const tls::Conn& (goose-crypto/tls/handshake12.goose:220:26)
--- hiss: skipped client_ca_names: unsupported parameter type const tls::ServerConfig& (goose-crypto/tls/handshake12.goose:230:32)
--- hiss: skipped client_server_hello12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:244:38)
--- hiss: skipped client_certificate12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:318:37)
--- hiss: skipped client_server_key_exchange12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:332:45)
--- hiss: skipped client_certificate_request12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:373:45)
+-- hiss: skipped read_certificates12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:203:36)
+-- hiss: skipped peer_leaf: unsupported parameter type const tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:220:26)
+-- hiss: skipped client_ca_names: unsupported parameter type const tls::ServerConfig&: unknown type tls::ServerConfig (goose-crypto/tls/handshake12.goose:230:32)
+-- hiss: skipped client_server_hello12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:244:38)
+-- hiss: skipped client_certificate12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:318:37)
+-- hiss: skipped client_server_key_exchange12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:332:45)
+-- hiss: skipped client_certificate_request12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:373:45)
 -- hiss: skipped client_server_hello_done12: unsupported generic fn (goose-crypto/tls/handshake12.goose:402:16)
--- hiss: skipped client_new_session_ticket12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:462:44)
--- hiss: skipped client_finished12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:490:34)
+-- hiss: skipped client_new_session_ticket12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:462:44)
+-- hiss: skipped client_finished12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:490:34)
 -- hiss: skipped client_message12: unsupported generic fn (goose-crypto/tls/handshake12.goose:507:16)
 -- hiss: skipped server_client_hello12: unsupported generic fn (goose-crypto/tls/handshake12.goose:538:16)
--- hiss: skipped send_certificate_request12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:698:43)
--- hiss: skipped send_ticket12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:716:30)
--- hiss: skipped server_client_certificate12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:742:44)
--- hiss: skipped server_client_key_exchange12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:762:45)
--- hiss: skipped server_certificate_verify12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:802:44)
--- hiss: skipped server_finished12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:822:34)
--- hiss: skipped server_message12: unsupported parameter type tls::Conn& (goose-crypto/tls/handshake12.goose:838:33)
+-- hiss: skipped send_certificate_request12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:698:43)
+-- hiss: skipped send_ticket12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:716:30)
+-- hiss: skipped server_client_certificate12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:742:44)
+-- hiss: skipped server_client_key_exchange12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:762:45)
+-- hiss: skipped server_certificate_verify12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:802:44)
+-- hiss: skipped server_finished12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:822:34)
+-- hiss: skipped server_message12: unsupported parameter type tls::Conn&: unknown type tls::Conn (goose-crypto/tls/handshake12.goose:838:33)
 import Hiss
 open Hiss
 namespace GooseCrypto.Tls.Handshake12
+
+def DOWNGRADE12 : Array UInt8 := #[0x44, 0x4f, 0x57, 0x4e, 0x47, 0x52, 0x44, 0x01]
+
+def DOWNGRADE11 : Array UInt8 := #[0x44, 0x4f, 0x57, 0x4e, 0x47, 0x52, 0x44, 0x00]
+
+def SIG_SCHEMES12 : Array UInt16 := #[0x0403, 0x0503, 0x0603, 0x0807, 0x0808, 0x0804, 0x0805, 0x0806, 0x0401, 0x0501, 0x0601]
+
+def CV_SCHEMES12 : Array UInt16 := #[0x0403, 0x0503, 0x0603, 0x0804, 0x0805, 0x0806, 0x0401, 0x0501, 0x0601]
 
 end GooseCrypto.Tls.Handshake12

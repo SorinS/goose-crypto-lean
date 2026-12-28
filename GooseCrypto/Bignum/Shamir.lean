@@ -18,6 +18,12 @@ def GF8_POLY : UInt32 := 0x11D
 
 def GF16_M : UInt8 := 0x3A
 
+structure Field where
+  n : Int64
+  m0i : UInt32
+  m : Array UInt32
+  deriving DecidableEq, Repr, Inhabited
+
 def gf8_mul (a : UInt8) (b : UInt8) : UInt8 := Id.run do
   let mut r : UInt32 := 0
   let mut x : UInt32 := (Hiss.cast a : UInt32)

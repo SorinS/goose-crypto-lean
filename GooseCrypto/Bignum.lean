@@ -109,6 +109,14 @@ def BASE : UInt64 := 4294967296
 
 def WORD_MAX : UInt64 := 18446744073709551615
 
+def KARA_WORDS : Int64 := 32
+
+def KARA_SQR_WORDS : Int64 := 80
+
+def TEXT_SPLIT_LIMBS : Int64 := 40
+
+def TEXT_SPLIT_DIGITS : Int64 := 1600
+
 structure BigInt where
   neg : Bool
   mag : Array UInt32

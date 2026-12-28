@@ -2,16 +2,15 @@
 -- hiss: skipped no_public_key: unsupported unresolved qualified symbol x509::KEY_UNKNOWN (goose-crypto/ssh/keys.goose:45:75)
 -- hiss: skipped key_type: unsupported unresolved qualified symbol x509::KEY_ED25519 (goose-crypto/ssh/keys.goose:53:16)
 -- hiss: skipped curve_name: unsupported unresolved qualified symbol x509::KEY_EC_P256 (goose-crypto/ssh/keys.goose:64:16)
--- hiss: skipped curve_of: unsupported return type bignum::Curve (goose-crypto/ssh/keys.goose:67:39)
+-- hiss: skipped curve_of: unsupported return type bignum::Curve: unknown type bignum::Curve (goose-crypto/ssh/keys.goose:67:39)
 -- hiss: skipped is_ecdsa: unsupported unresolved qualified symbol x509::KEY_EC_P256 (goose-crypto/ssh/keys.goose:72:54)
--- hiss: skipped kind_of_type: unsupported non-scalar const (goose-crypto/ssh/keys.goose:76:16)
+-- hiss: skipped kind_of_type: unsupported unresolved qualified symbol x509::KEY_ED25519 (goose-crypto/ssh/keys.goose:76:42)
 -- hiss: skipped sig_fits: unsupported unresolved qualified symbol x509::KEY_RSA (goose-crypto/ssh/keys.goose:86:16)
--- hiss: skipped kind_of_sig: unsupported non-scalar const (goose-crypto/ssh/keys.goose:92:15)
+-- hiss: skipped kind_of_sig: unsupported unresolved qualified symbol x509::KEY_RSA (goose-crypto/ssh/keys.goose:92:74)
 -- hiss: skipped pad_be: unsupported return type u8[>..] (goose-crypto/ssh/keys.goose:99:52)
 -- hiss: skipped make_blob: unsupported call to unknown or stdlib fn ssh::put_string (goose-crypto/ssh/keys.goose:115:5)
 -- hiss: skipped parse_public_key: unsupported slice or buffer .cap (goose-crypto/ssh/keys.goose:134:19)
--- hiss: skipped public_of: unsupported parameter type const x509::PrivateKey& (goose-crypto/ssh/keys.goose:175:26)
--- hiss: skipped rsa_hash: unsupported non-scalar const (goose-crypto/ssh/keys.goose:213:15)
+-- hiss: skipped public_of: unsupported parameter type const x509::PrivateKey&: unknown type x509::PrivateKey (goose-crypto/ssh/keys.goose:175:26)
 -- hiss: skipped sign: unsupported parameter type const PrivateKey&: field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:220:9)
 -- hiss: skipped x509_alg: unsupported unresolved qualified symbol x509::KEY_ED25519 (goose-crypto/ssh/keys.goose:243:16)
 -- hiss: skipped sign: unsupported generic fn (goose-crypto/ssh/keys.goose:256:4)
@@ -21,18 +20,74 @@
 -- hiss: skipped parse_authorized_line: unsupported return type u8[>..] (goose-crypto/ssh/keys.goose:352:60)
 -- hiss: skipped fingerprint_sha256: unsupported return type u8[>..] (goose-crypto/ssh/keys.goose:395:47)
 -- hiss: skipped fingerprint_md5: unsupported return type u8[>..] (goose-crypto/ssh/keys.goose:404:44)
--- hiss: skipped private_key: unsupported parameter type const x509::PrivateKey& (goose-crypto/ssh/keys.goose:420:16)
+-- hiss: skipped private_key: unsupported parameter type const x509::PrivateKey&: unknown type x509::PrivateKey (goose-crypto/ssh/keys.goose:420:16)
 -- hiss: skipped no_private_key: unsupported return type PrivateKey: field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:427:24)
 -- hiss: skipped generate_key: unsupported return type PrivateKey: field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:436:49)
 -- hiss: skipped parse_private_key: unsupported return type PrivateKey: field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:475:74)
 -- hiss: skipped key_file_cipher: unsupported call to unknown or stdlib fn ssh_detail::has_name (goose-crypto/ssh/keys.goose:502:9)
 -- hiss: skipped key_file_crypt: unsupported call to unknown or stdlib fn bignum::chacha20_block (goose-crypto/ssh/keys.goose:519:24)
 -- hiss: skipped parse_openssh_key: unsupported return type PrivateKey: field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:545:66)
--- hiss: skipped parse_openssh_private: unsupported parameter type ssh::Rd (goose-crypto/ssh/keys.goose:580:54)
+-- hiss: skipped parse_openssh_private: unsupported parameter type ssh::Rd: unknown type ssh::Rd (goose-crypto/ssh/keys.goose:580:54)
 -- hiss: skipped marshal_private_key: unsupported parameter type const PrivateKey&: field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:642:24)
+-- hiss: skipped struct PrivateKey: unsupported field PrivateKey.key: x509::PrivateKey (goose-crypto/ssh/keys.goose:48:21)
 import Hiss
 open Hiss
 namespace GooseCrypto.Ssh.Keys
+
+def SIG_RSA_SHA512 : Array UInt8 := (#[114, 115, 97, 45, 115, 104, 97, 50, 45, 53, 49, 50] : Array UInt8)
+
+def SIG_RSA_SHA1 : Array UInt8 := (#[115, 115, 104, 45, 114, 115, 97] : Array UInt8)
+
+def SIG_ED25519 : Array UInt8 := (#[115, 115, 104, 45, 101, 100, 50, 53, 53, 49, 57] : Array UInt8)
+
+def SIG_ECDSA_P256 : Array UInt8 := (#[101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 50, 53, 54] : Array UInt8)
+
+def SIG_ECDSA_P384 : Array UInt8 := (#[101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 51, 56, 52] : Array UInt8)
+
+def SIG_ECDSA_P521 : Array UInt8 := (#[101, 99, 100, 115, 97, 45, 115, 104, 97, 50, 45, 110, 105, 115, 116, 112, 53, 50, 49] : Array UInt8)
+
+def SIG_RSA_SHA256 : Array UInt8 := (#[114, 115, 97, 45, 115, 104, 97, 50, 45, 50, 53, 54] : Array UInt8)
+
+def OPENSSH_MAGIC : Array UInt8 := (#[111, 112, 101, 110, 115, 115, 104, 45, 107, 101, 121, 45, 118, 49, 0] : Array UInt8)
+
+def KEY_FILE_OK : Int64 := 0
+
+def KEY_FILE_MALFORMED : Int64 := 1
+
+def KEY_FILE_UNSUPPORTED : Int64 := 2
+
+def KEY_FILE_ENCRYPTED : Int64 := 3
+
+def KEY_FILE_BAD_PASSPHRASE : Int64 := 4
+
+def KEY_FILE_CIPHERS : Array UInt8 := (#[97, 101, 115, 50, 53, 54, 45, 99, 116, 114, 44, 97, 101, 115, 49, 57, 50, 45, 99, 116, 114, 44, 97, 101, 115, 49, 50, 56, 45, 99, 116, 114, 44, 97, 101, 115, 50, 53, 54, 45, 99, 98, 99, 44, 97, 101, 115, 49, 57, 50, 45, 99, 98, 99, 44, 97, 101, 115, 49, 50, 56, 45, 99, 98, 99, 44, 97, 101, 115, 50, 53, 54, 45, 103, 99, 109, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 97, 101, 115, 49, 50, 56, 45, 103, 99, 109, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109, 44, 99, 104, 97, 99, 104, 97, 50, 48, 45, 112, 111, 108, 121, 49, 51, 48, 53, 64, 111, 112, 101, 110, 115, 115, 104, 46, 99, 111, 109] : Array UInt8)
+
+def KEY_FILE_CIPHER : Array UInt8 := (#[97, 101, 115, 50, 53, 54, 45, 99, 116, 114] : Array UInt8)
+
+def KEY_FILE_ROUNDS : Int64 := 16
+
+structure PublicKey where
+  kind : Int64
+  point : Array UInt8
+  n : Array UInt8
+  e : Array UInt8
+  blob : Array UInt8
+  deriving DecidableEq, Repr, Inhabited
+
+structure AuthorizedKey where
+  key : PublicKey
+  comment : Array UInt8
+  options : Array UInt8
+  deriving DecidableEq, Repr, Inhabited
+
+def rsa_hash (alg : Array UInt8) : Int64 := Id.run do
+  if alg == SIG_RSA_SHA512 then
+    return 512
+  else
+    if alg == SIG_RSA_SHA1 then
+      return 160
+    else
+      return 256
 
 def is_space (c : UInt8) : Bool := Id.run do
   return (c == 32) || (c == 9)

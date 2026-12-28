@@ -14,7 +14,7 @@
 -- hiss: skipped aes_ark64: unsupported field or index assignment (goose-crypto/bignum/aes.goose:387:5)
 -- hiss: skipped aes_zeroize: unsupported call to unknown or stdlib fn ct_zeroize (goose-crypto/bignum/aes.goose:405:5)
 -- hiss: skipped aes_use_hw: unsupported call to unknown or stdlib fn cpu::hardware_aes (goose-crypto/bignum/aes.goose:415:42)
--- hiss: skipped aes_sub_word_by: unsupported non-byte indexing (goose-crypto/bignum/aes.goose:425:13)
+-- hiss: skipped aes_sub_word_by: unsupported index of a value of a type hiss does not infer: cpu::aes_enc_last (goose-crypto/bignum/aes.goose:425:13)
 -- hiss: skipped aes_sub_word: unsupported calls skipped fn aes_sbox (goose-crypto/bignum/aes.goose:428:19)
 -- hiss: skipped aes_init: unsupported calls skipped fn aes_init_with (goose-crypto/bignum/aes.goose:439:4)
 -- hiss: skipped aes_init_soft: unsupported calls skipped fn aes_init_with (goose-crypto/bignum/aes.goose:445:4)
@@ -40,9 +40,21 @@
 -- hiss: skipped aes_hw_encrypt8: unsupported call to unknown or stdlib fn cpu::aes_enc (goose-crypto/bignum/aes.goose:798:10)
 -- hiss: skipped aes_hw_decrypt8: unsupported call to unknown or stdlib fn cpu::aes_dec (goose-crypto/bignum/aes.goose:940:10)
 -- hiss: skipped aes_hw_ctr_xor: unsupported call to unknown or stdlib fn cpu::aes_modes (goose-crypto/bignum/aes.goose:1075:8)
+-- hiss: skipped var aes_soft_only: unsupported global mutable variable (goose-crypto/bignum/aes.goose:412:20)
 import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Aes
+
+structure Aes where
+  rounds : Int64
+  sk : Array UInt64
+  hw : Bool
+  ek : Array (Array UInt64)
+  dk : Array (Array UInt64)
+  lk : Array UInt64
+  deriving DecidableEq, Repr, Inhabited
+
+def AES_RCON : Array UInt32 := #[0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36]
 
 def aes_inv_affine (q : Array UInt32) : Res (Array UInt32) := do
   let mut q := q

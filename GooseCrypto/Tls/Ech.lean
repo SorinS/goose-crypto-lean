@@ -20,6 +20,10 @@ def EXT_ENCRYPTED_CLIENT_HELLO : UInt16 := 0xfe0d
 
 def ECH_INNER : UInt8 := 1
 
+def EXT_ECH_OUTER_EXTENSIONS : UInt16 := 0xfd00
+
+def ECH_OUTER : UInt8 := 0
+
 structure EchConfig where
   config_id : UInt8
   kem : Int64

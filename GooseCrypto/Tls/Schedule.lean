@@ -15,21 +15,36 @@
 -- hiss: skipped schedule_master: unsupported non-identifier mutable ref argument (goose-crypto/tls/schedule.goose:154:23)
 -- hiss: skipped schedule_resumption: unsupported non-identifier mutable ref argument (goose-crypto/tls/schedule.goose:163:23)
 -- hiss: skipped resumption_psk: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:167:90)
--- hiss: skipped traffic_key: unsupported parameter type Suite (goose-crypto/tls/schedule.goose:172:16)
--- hiss: skipped traffic_iv: unsupported parameter type Suite (goose-crypto/tls/schedule.goose:173:15)
+-- hiss: skipped traffic_key: unsupported parameter type Suite: unknown type Suite (goose-crypto/tls/schedule.goose:172:16)
+-- hiss: skipped traffic_iv: unsupported parameter type Suite: unknown type Suite (goose-crypto/tls/schedule.goose:173:15)
 -- hiss: skipped next_traffic_secret: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:176:59)
 -- hiss: skipped finished_data: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:182:68)
 -- hiss: skipped finished_ok: unsupported call to unknown or stdlib fn bignum::ct_eq_bytes (goose-crypto/tls/schedule.goose:190:35)
 -- hiss: skipped export_keying_material: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:195:40)
 -- hiss: skipped prf12: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:203:92)
 -- hiss: skipped master_secret12: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:225:79)
--- hiss: skipped key_block12: unsupported parameter type Suite (goose-crypto/tls/schedule.goose:236:16)
+-- hiss: skipped key_block12: unsupported parameter type Suite: unknown type Suite (goose-crypto/tls/schedule.goose:236:16)
 -- hiss: skipped finished12: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:246:81)
 -- hiss: skipped finished12_ok: unsupported call to unknown or stdlib fn bignum::ct_eq_bytes (goose-crypto/tls/schedule.goose:252:35)
 -- hiss: skipped export12: unsupported return type u8[>..] (goose-crypto/tls/schedule.goose:258:82)
+-- hiss: skipped struct Transcript: unsupported field Transcript.s256: bignum::Sha256 (goose-crypto/tls/schedule.goose:42:32)
+-- hiss: skipped struct Log12: unsupported field Log12.s256: bignum::Sha256 (goose-crypto/tls/schedule.goose:70:28)
 import Hiss
 open Hiss
 namespace GooseCrypto.Tls.Schedule
+
+structure Schedule where
+  hash : Int64
+  early : Array UInt8
+  handshake : Array UInt8
+  master : Array UInt8
+  c_hs : Array UInt8
+  s_hs : Array UInt8
+  c_ap : Array UInt8
+  s_ap : Array UInt8
+  exporter : Array UInt8
+  resumption : Array UInt8
+  deriving DecidableEq, Repr, Inhabited
 
 def set48 (dst : Array UInt8) (v : Array UInt8) : Res (Array UInt8) := do
   let mut dst := dst

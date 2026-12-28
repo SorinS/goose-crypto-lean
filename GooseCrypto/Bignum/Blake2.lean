@@ -29,6 +29,54 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.Blake2
 
+def BLAKE2XB_UNKNOWN : UInt64 := 0xffffffff
+
+def BLAKE2XS_UNKNOWN : UInt64 := 0xffff
+
+structure Blake2b where
+  h : Array UInt64
+  buf : Array UInt8
+  used : Int64
+  t : UInt64
+  outlen : Int64
+  deriving DecidableEq, Repr, Inhabited
+
+structure Blake2s where
+  h : Array UInt32
+  buf : Array UInt8
+  used : Int64
+  t : UInt64
+  outlen : Int64
+  deriving DecidableEq, Repr, Inhabited
+
+structure Blake2xb where
+  d : Blake2b
+  cfg : Array UInt8
+  root : Array UInt8
+  blk : Array UInt8
+  left : UInt64
+  off : Int64
+  node : UInt32
+  reading : Bool
+  deriving DecidableEq, Repr, Inhabited
+
+structure Blake2xs where
+  d : Blake2s
+  cfg : Array UInt8
+  root : Array UInt8
+  blk : Array UInt8
+  left : UInt64
+  off : Int64
+  node : UInt32
+  reading : Bool
+  deriving DecidableEq, Repr, Inhabited
+
+def BLAKE2B_IV : Array UInt64 := #[0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1, 0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179]
+
+def BLAKE2S_IV : Array UInt32 := #[0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]
+
+def BLAKE2_SIGMA : Array UInt8 := #[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3, 11, 8, 12, 0, 5, 2, 15, 13, 10, 14, 3, 6, 7, 1, 9, 4, 7, 9, 3, 1, 13, 12, 11, 14, 2, 6, 5, 10, 4, 0, 15, 8, 9, 0, 5, 7, 2, 4, 10, 15, 14, 1, 11, 12, 6, 8, 3, 13, 2, 12, 6, 10, 0, 11, 8, 3, 4, 13, 7, 5, 15, 14, 1, 9, 12, 5, 1, 15, 14, 13, 4, 10, 0, 7, 6, 3, 9, 2, 8, 11, 13, 11, 7, 14, 12, 1, 3, 9, 5, 0, 15, 4, 8, 6, 2, 10, 6, 15, 14, 9, 11, 3, 0, 8, 12, 2, 13, 7, 1, 4, 10, 5, 10, 2, 8, 4, 7, 6, 1, 5, 15, 11, 9, 14, 3, 12, 13, 0]
+
 def b2_rotr64 (x : UInt64) (n : UInt32) : UInt64 := Id.run do
   return (Hiss.shr x n) ||| (Hiss.shl x (64 - n))
 

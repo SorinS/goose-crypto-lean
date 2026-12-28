@@ -20,6 +20,8 @@ import Hiss
 open Hiss
 namespace GooseCrypto.Bignum.X448
 
+def FE448_MASK : Int64 := (Hiss.shl 1 28) - 1
+
 structure Fe448 where
   v : Array Int64
   deriving DecidableEq, Repr, Inhabited
