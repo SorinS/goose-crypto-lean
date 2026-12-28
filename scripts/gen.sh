@@ -11,7 +11,10 @@
 #   [FOLLOW=1] scripts/gen.sh [path/to/hiss]
 #
 # The translator is the argument, else $HISS, else ../hiss-dev.git/bin/hiss
-# beside this repository. scripts/coverage.py reports what was translated.
+# beside this repository. A source hiss exits 1 on, reporting errors in it
+# but writing a module, counts with that module (newer hiss exits 1 where
+# 0.7.0 exited 0); one it writes no module for, or crashes on, is left out.
+# Both are named on stderr. scripts/coverage.py reports what was translated.
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
 hiss=${1:-${HISS:-$here/../hiss-dev.git/bin/hiss}}
@@ -27,10 +30,15 @@ find goose-crypto -name '*.goose' | sort | while read -r src; do
         for (j = 1; j <= n; j++) s = s toupper(substr(w[j], 1, 1)) substr(w[j], 2); $i = s } } 1' OFS=/)
     out=GooseCrypto/$mod.lean
     mkdir -p "$(dirname "$out")"
-    if "$hiss" lean "$src" -o "$out" --namespace "GooseCrypto.$(echo "$mod" | tr / .)" $follow > /dev/null 2>&1 && [ -f "$out" ]; then
+    set +e
+    "$hiss" lean "$src" -o "$out" --namespace "GooseCrypto.$(echo "$mod" | tr / .)" $follow > /dev/null 2>&1
+    rc=$?
+    set -e
+    if [ -f "$out" ] && { [ $rc -eq 0 ] || [ $rc -eq 1 ]; }; then
         echo "import GooseCrypto.$(echo "$mod" | tr / .)" >> GooseCrypto.lean.new
+        [ $rc -eq 0 ] || echo "hiss reported errors in $src (exit $rc)" >&2
     else
-        echo "hiss failed on $src" >&2
+        echo "hiss failed on $src (exit $rc)" >&2
         rm -f "$out"
     fi
 done
