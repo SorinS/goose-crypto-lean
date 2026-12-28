@@ -27,16 +27,30 @@ make difftest   # each translated function natively and in Lean on random inputs
 make clean      # lake's build output
 ```
 
-The translator is `../hiss.git/bin/hiss` beside this repository, or
-`make gen HISS=path/to/hiss`. Lake fetches hiss's Lean runtime (`Hiss`) at
-the release that wrote the modules, v0.6.0, and all 75 modules compile with
-it. Should a translation not compile, `make build` fails and `COVERAGE.md`
-lists it.
+The translator is `../hiss-dev.git/bin/hiss` beside this repository, or
+`make gen HISS=path/to/hiss`: hiss on the `dev` branch of the user's fork
+(github.com/SorinS/hiss), 0.7.0 with our fixes, which says `hiss
+0.7.0+dev`. Lake fetches hiss's Lean runtime (`Hiss`) at the commit that
+wrote the modules, dev's 8d3a7cc, which lakefile.toml pins by SHA (the
+branch only moves forward, so the commit stays fetchable), and all 75
+modules compile with it. Should a translation not compile, `make build`
+fails and `COVERAGE.md` lists it.
 
-A translator newer than that release can need the runtime that came with
-it: `HISS_LEAN` takes it from a hiss checkout's `lean/` instead, through
-`lake --packages`, and leaves `lakefile.toml` alone
-(`make all HISS=../hiss.git/bin/hiss HISS_LEAN=../hiss.git/lean`).
+Another translator can need the runtime that came with it: `HISS_LEAN`
+takes it from a hiss checkout's `lean/` instead, through `lake --packages`,
+and leaves `lakefile.toml` alone (`make all HISS=/tmp/hiss-x/bin/hiss
+HISS_LEAN=/tmp/hiss-x/lean`, a worktree of hiss-dev.git at another commit).
+
+With dev, hiss translates 525 of goose-crypto's 2133 functions (24%), Lean
+rejects none of them, all 75 modules compile, and the tests pass as they
+were. With 0.6.0, 521 (24%), also all 75 modules. The four more are
+bignum/slhdsa.goose's `slhdsa_name` and `slhdsa_set_of_name`, x509.goose's
+`slhdsa_oid` and x509/constraints.goose's `strip_dot`, which 0.6.0 skipped
+for non-byte indexing or for calling such a function; nothing 0.6.0
+translated is skipped. `COVERAGE.md` counts skip reasons by cause, as
+gslib-lean does: dev names the type and, for a struct it leaves out, the
+field that sinks it ("parameter type const Conn&: field Conn.kx: Kex"),
+which is 346 of the 1608 skips.
 
 ## Differential tests
 
@@ -59,12 +73,17 @@ again and rewrites `DIFFTEST.md` with the others' results kept. The drivers,
 a Goose program and a Lean one for each file, and their logs are in
 `build/difftest/`.
 
-On hiss 0.6.0's translations, 8,801 of 8,804 cases agree in 572
-functions. The 3 that differ are tls/schedule.goose's `set48`, which
-appends to a `u8[..48]`: past 48 bytes Goose aborts and the translation
-goes on. hiss 0.6.0 emits a bounded buffer's growth unchecked; the fix,
-found by this test, is merged upstream (hiss #13) for the next release. Two cases time out on both sides: `chunk_of` with base 0
-or 1 loops forever in Goose too, a base its callers never pass.
+On dev's translations, all 8,900 cases agree, in 576 functions. Two cases
+time out on both sides: `chunk_of` with base 0 or 1 loops forever in Goose
+too, a base its callers never pass.
+
+With hiss 0.6.0, 8,801 of 8,804 cases agreed, in 572 functions. The 3 that
+differed were tls/schedule.goose's `set48`, which appends to a `u8[..48]`:
+past 48 bytes Goose aborts, and the translation went on. hiss 0.6.0 emitted
+a bounded buffer's growth unchecked; the fix, found by this test, is hiss
+#13, in 0.7.0 and so in dev, where `set48` checks the bound
+(`Hiss.appendBounded`) and agrees. dev's four more functions agree in all
+their cases, and every other function agrees as it did.
 
 ## ChaCha20
 
