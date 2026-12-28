@@ -10,13 +10,14 @@
 #   make difftest   each translated function natively and in Lean on random inputs (DIFFTEST.md; CASES=24; K=text: again for the files whose path has it, the rest kept)
 #   make clean      lake's build output and build.log
 #
-# HISS is the translator: ../hiss.git/bin/hiss beside this repository, or
-# say which (make gen HISS=../hiss-dev.git/bin/hiss). HISS_LEAN takes hiss's
-# Lean runtime from a checkout's lean/ instead of the release lakefile.toml
-# pins, for a translator newer than it (make all HISS=../hiss-dev.git/bin/hiss
-# HISS_LEAN=../hiss-dev.git/lean). LAKE, GO and PYTHON are the other tools.
+# HISS is the translator: ../hiss-dev.git/bin/hiss beside this repository,
+# the fork's dev branch, or say which (make gen HISS=/tmp/hiss-x/bin/hiss).
+# HISS_LEAN takes hiss's Lean runtime from a checkout's lean/ instead of the
+# commit lakefile.toml pins, for a translator other than that commit's (make
+# all HISS=/tmp/hiss-x/bin/hiss HISS_LEAN=/tmp/hiss-x/lean, a worktree of
+# hiss-dev.git). LAKE, GO and PYTHON are the other tools.
 
-HISS   ?= ../hiss.git/bin/hiss
+HISS   ?= ../hiss-dev.git/bin/hiss
 LAKE   ?= lake
 PYTHON ?= python3
 GO     ?= go

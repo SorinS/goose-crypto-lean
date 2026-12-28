@@ -10,11 +10,11 @@
 #
 #   [FOLLOW=1] scripts/gen.sh [path/to/hiss]
 #
-# The translator is the argument, else $HISS, else ../hiss.git/bin/hiss
+# The translator is the argument, else $HISS, else ../hiss-dev.git/bin/hiss
 # beside this repository. scripts/coverage.py reports what was translated.
 set -e
 here=$(cd "$(dirname "$0")/.." && pwd)
-hiss=${1:-${HISS:-$here/../hiss.git/bin/hiss}}
+hiss=${1:-${HISS:-$here/../hiss-dev.git/bin/hiss}}
 cd "$here"
 follow=""
 [ -n "$FOLLOW" ] && follow="--follow-imports --root goose-crypto"
